@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { Footer } from '../navigation/Footer';
+import { Footer } from '../Footer/Footer';
 import { StaggeredMenu, type StaggeredMenuItem, type StaggeredMenuSocialItem } from '../navigation/StaggeredMenu';
 
 const MENU_ITEMS: StaggeredMenuItem[] = [
@@ -31,18 +31,20 @@ export function MainLayout({ children }: { children: ReactNode }) {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <StaggeredMenu
-        position="right"
-        items={MENU_ITEMS}
-        socialItems={QUICK_LINKS}
-        displaySocials={true}
-        displayItemNumbering={true}
-        colors={['#DCE8CE', '#183F2D']}
-        accentColor="#477A45"
-        menuButtonColor="currentColor"
-        openMenuButtonColor="#172B20"
-        changeMenuColorOnOpen={true}
-      />
+      {pathname !== '/' && (
+        <StaggeredMenu
+          position="right"
+          items={MENU_ITEMS}
+          socialItems={QUICK_LINKS}
+          displaySocials={true}
+          displayItemNumbering={true}
+          colors={['#DCE8CE', '#183F2D']}
+          accentColor="#477A45"
+          menuButtonColor="currentColor"
+          openMenuButtonColor="#172B20"
+          changeMenuColorOnOpen={true}
+        />
+      )}
       <motion.main
         id="main-content"
         key={pathname}
