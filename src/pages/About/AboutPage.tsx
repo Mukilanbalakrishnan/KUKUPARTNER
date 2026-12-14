@@ -1,7 +1,7 @@
 import { Compass, Leaf, ShieldCheck } from 'lucide-react';
-import { ParallaxImage } from '../../components/animations/ParallaxImage';
 import { Breadcrumbs } from '../../components/common/Breadcrumbs';
 import { Button } from '../../components/common/Button';
+import { SafeImage } from '../../components/common/SafeImage';
 import { SectionHeading } from '../../components/common/SectionHeading';
 import { IMAGES } from '../../data/mockData';
 
@@ -25,12 +25,13 @@ export function AboutPage() {
                 accessible without commercializing working farmland.
               </p>
             </div>
-            <ParallaxImage
-              src={IMAGES.forestMist}
-              alt="Morning mist over forested agricultural valley"
-              aspectRatio="4 / 3"
-              priority
-            />
+            <div className="rounded-3xl overflow-hidden aspect-[4/3]">
+              <SafeImage
+                src={IMAGES.forestMist}
+                alt="Morning mist over forested agricultural valley"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
