@@ -7798,27 +7798,6 @@ main {
     max-width: none;
   }
 
-  .videos-ref-intro-white-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
-    clip-path: polygon(43% 0, 100% 0, 100% 100%, 26% 100%);
-  }
-
-  .videos-ref-intro-white-layer .videos-ref-eyebrow,
-  .videos-ref-intro-white-layer .videos-ref-eyebrow-icon,
-  .videos-ref-intro-white-layer .videos-ref-eyebrow-leaf,
-  .videos-ref-intro-white-layer .videos-ref-heading,
-  .videos-ref-intro-white-layer .videos-ref-heading em,
-  .videos-ref-intro-white-layer .videos-ref-desc {
-    color: #ffffff !important;
-  }
-
-  .videos-ref-intro-white-layer .videos-ref-eyebrow-line {
-    background-color: rgba(255, 255, 255, 0.45);
-  }
-
   .videos-ref-heading {
     letter-spacing: -1.2px;
   }
