@@ -115,38 +115,33 @@ export function AboutSection({
       {/* Layer 7 (Bottom): Core Values */}
       <CoreValues />
 
-      {/* Layer 8: Foreground Botanical Foliage Accents (cropped at edges, pointer-events: none) */}
-      <svg
-        className="about-ref-leaf about-ref-leaf--tl"
-        viewBox="0 0 220 140"
-        fill="none"
+      {/* Layer 8: Realistic Foreground Botanical Foliage from public/leaf */}
+      <img
+        src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+        alt=""
         aria-hidden="true"
-      >
-        <path d="M-8 14C34 2 76 18 96 54C56 62 18 46 -8 14Z" fill="#2A5828" />
-        <path d="M48 4C86 -6 124 8 142 38C104 44 68 32 48 4Z" fill="#3B6D34" opacity="0.9" />
-        <path d="M112 2C146 -4 182 10 198 34C164 40 132 28 112 2Z" fill="#4E8342" opacity="0.82" />
-        <path d="M6 52C38 42 74 56 88 86C52 92 22 80 6 52Z" fill="#214C28" opacity="0.88" />
-      </svg>
+        className="about-ref-leaf about-ref-leaf--tl object-contain"
+        loading="lazy"
+        decoding="async"
+      />
 
-      <svg
-        className="about-ref-leaf about-ref-leaf--bl"
-        viewBox="0 0 220 140"
-        fill="none"
+      <img
+        src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.png"
+        alt=""
         aria-hidden="true"
-      >
-        <path d="M-10 120C32 82 88 76 134 102C92 132 34 142 -10 120Z" fill="#3B6D34" opacity="0.72" />
-        <path d="M24 136C66 96 118 92 162 120C118 148 64 152 24 136Z" fill="#4E8342" opacity="0.6" />
-      </svg>
+        className="about-ref-leaf about-ref-leaf--bl object-contain"
+        loading="lazy"
+        decoding="async"
+      />
 
-      <svg
-        className="about-ref-leaf about-ref-leaf--br"
-        viewBox="0 0 220 140"
-        fill="none"
+      <img
+        src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.png"
+        alt=""
         aria-hidden="true"
-      >
-        <path d="M230 116C182 78 122 84 82 118C128 144 184 146 230 116Z" fill="#2A5828" opacity="0.88" />
-        <path d="M196 138C152 104 98 106 58 136C104 158 156 158 196 138Z" fill="#4E8342" opacity="0.78" />
-      </svg>
+        className="about-ref-leaf about-ref-leaf--br object-contain"
+        loading="lazy"
+        decoding="async"
+      />
     </section>
   );
 }

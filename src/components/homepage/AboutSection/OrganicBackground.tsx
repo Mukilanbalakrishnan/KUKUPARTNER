@@ -1,17 +1,6 @@
-import { IMAGES } from '../../../data/mockData';
-
 export function OrganicBackground() {
   return (
     <>
-      {/* Layer 1: Subtle Mountain & Sunrise Landscape (Lower-Left & Middle) */}
-      <div
-        aria-hidden="true"
-        className="about-ref-mountain-bg"
-        style={{
-          backgroundImage: `url("${IMAGES.heroLandscape}")`,
-        }}
-      />
-
       {/* Layer 2 & 3: Organic Dark Forest-Green Right Shape + Gold Curved Accent */}
       <svg
         className="about-ref-green-svg"

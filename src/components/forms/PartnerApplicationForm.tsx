@@ -1,8 +1,7 @@
-﻿import { CheckCircle2, Loader2 } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Loader2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { submitPartnerApplication } from '../../services/api';
 import type { EnquiryResponse } from '../../types';
-import { Button } from '../common/Button';
 
 const OFFERING_OPTIONS = [
   'Guided Farm Visits',
@@ -13,7 +12,6 @@ const OFFERING_OPTIONS = [
 ];
 
 export function PartnerApplicationForm() {
-  const [farmName, setFarmName] = useState('');
   const [ownerName, setOwnerName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -35,8 +33,7 @@ export function PartnerApplicationForm() {
 
   const validate = () => {
     const next: Record<string, string> = {};
-    if (!farmName.trim()) next.farmName = 'Please enter your farm or estate name.';
-    if (!ownerName.trim()) next.ownerName = 'Please enter the primary host name.';
+    if (!ownerName.trim()) next.ownerName = 'Please enter your full name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       next.email = 'Please enter a valid email address.';
     }
@@ -60,7 +57,7 @@ export function PartnerApplicationForm() {
     setStatus('submitting');
     try {
       const res = await submitPartnerApplication({
-        farmName: farmName.trim(),
+        farmName: ownerName.trim(),
         ownerName: ownerName.trim(),
         email: email.trim(),
         phone: phone.trim(),
@@ -92,180 +89,166 @@ export function PartnerApplicationForm() {
     );
   }
 
+  const inputClasses =
+    'h-[44px] w-full rounded-[8px] border border-[#D8D6CB] bg-[#FBFAF5] px-3.5 text-[14px] text-[#1D2A22] placeholder:text-[#8E958A] outline-none transition-colors focus:border-[#1B4A23] focus:bg-white focus:ring-2 focus:ring-[#1B4A23]/12';
+  const labelClasses = 'mb-1.5 block text-[14px] font-semibold leading-tight text-[#1E2E24]';
+
   return (
-    <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
-      <div className="form-grid-2">
-        <div className="form-field">
-          <label className="form-label" htmlFor="partner-farm-name">
-            Farm / Estate Name *
-          </label>
-          <input
-            id="partner-farm-name"
-            type="text"
-            className="form-input"
-            placeholder="e.g. Banyan Ridge Organic Farmâ€¦"
-            value={farmName}
-            onChange={(e) => setFarmName(e.target.value)}
-            required
-          />
-          {errors.farmName ? <span className="form-error">{errors.farmName}</span> : null}
-        </div>
-        <div className="form-field">
-          <label className="form-label" htmlFor="partner-owner-name">
-            Primary Host / Owner Name *
+    <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+      {/* Row 1: Full Name | Email Address */}
+      <div className="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2">
+        <div>
+          <label className={labelClasses} htmlFor="partner-owner-name">
+            Full Name <span className="text-[#4B6B2B]">*</span>
           </label>
           <input
             id="partner-owner-name"
             type="text"
-            className="form-input"
-            placeholder="Your full nameâ€¦"
+            className={inputClasses}
+            placeholder="e.g. Ajith Kumar"
             value={ownerName}
             onChange={(e) => setOwnerName(e.target.value)}
             required
           />
           {errors.ownerName ? <span className="form-error">{errors.ownerName}</span> : null}
         </div>
-      </div>
-
-      <div className="form-grid-2">
-        <div className="form-field">
-          <label className="form-label" htmlFor="partner-email">
-            Email Address *
+        <div>
+          <label className={labelClasses} htmlFor="partner-email">
+            Email Address <span className="text-[#4B6B2B]">*</span>
           </label>
           <input
             id="partner-email"
             type="email"
             spellCheck={false}
-            className="form-input"
-            placeholder="host@farm.exampleâ€¦"
+            className={inputClasses}
+            placeholder="host@farm.example"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
           {errors.email ? <span className="form-error">{errors.email}</span> : null}
         </div>
-        <div className="form-field">
-          <label className="form-label" htmlFor="partner-phone">
-            Phone / WhatsApp *
+      </div>
+
+      {/* Row 2: Phone / WhatsApp | District */}
+      <div className="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2">
+        <div>
+          <label className={labelClasses} htmlFor="partner-phone">
+            Phone / WhatsApp <span className="text-[#4B6B2B]">*</span>
           </label>
           <input
             id="partner-phone"
             type="tel"
-            className="form-input"
-            placeholder="+91 98000 00000â€¦"
+            className={inputClasses}
+            placeholder="+91 98000 00000"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             required
           />
           {errors.phone ? <span className="form-error">{errors.phone}</span> : null}
         </div>
-      </div>
-
-      <div className="form-grid-2">
-        <div className="form-field">
-          <label className="form-label" htmlFor="partner-district">
-            District *
+        <div>
+          <label className={labelClasses} htmlFor="partner-district">
+            District <span className="text-[#4B6B2B]">*</span>
           </label>
           <input
             id="partner-district"
             type="text"
-            className="form-input"
-            placeholder="e.g. Wayanadâ€¦"
+            className={inputClasses}
+            placeholder="e.g. Wayanad"
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
             required
           />
           {errors.district ? <span className="form-error">{errors.district}</span> : null}
         </div>
-        <div className="form-field">
-          <label className="form-label" htmlFor="partner-state">
-            State *
+      </div>
+
+      {/* Row 3: State | Primary Farm Type */}
+      <div className="grid grid-cols-1 gap-x-6 gap-y-4 md:grid-cols-2">
+        <div>
+          <label className={labelClasses} htmlFor="partner-state">
+            State <span className="text-[#4B6B2B]">*</span>
           </label>
           <input
             id="partner-state"
             type="text"
-            className="form-input"
-            placeholder="e.g. Keralaâ€¦"
+            className={inputClasses}
+            placeholder="e.g. Kerala"
             value={stateName}
             onChange={(e) => setStateName(e.target.value)}
             required
           />
-          {errors.state ? <span className="form-error">{errors.state}</span> : null}
+          {errors.stateName ? <span className="form-error">{errors.stateName}</span> : null}
         </div>
-      </div>
-
-      <div className="form-grid-2">
-        <div className="form-field">
-          <label className="form-label" htmlFor="partner-type">
+        <div>
+          <label className={labelClasses} htmlFor="partner-type">
             Primary Farm Type
           </label>
           <input
             id="partner-type"
             type="text"
-            className="form-input"
-            placeholder="e.g. Orchard, Agroforestry, Dairyâ€¦"
+            className={inputClasses}
+            placeholder="e.g. Orchard, Agroforestry, Dairy"
             value={farmType}
             onChange={(e) => setFarmType(e.target.value)}
           />
         </div>
-        <div className="form-field">
-          <label className="form-label" htmlFor="partner-acreage">
+      </div>
+
+      {/* Row 4: Approximate Acreage | Experiences You Wish to Host */}
+      <div className="grid grid-cols-1 items-start gap-x-6 gap-y-4 md:grid-cols-2">
+        <div>
+          <label className={labelClasses} htmlFor="partner-acreage">
             Approximate Acreage
           </label>
           <input
             id="partner-acreage"
             type="text"
-            className="form-input"
-            placeholder="e.g. 12 acresâ€¦"
+            className={inputClasses}
+            placeholder="e.g. 12 acres"
             value={acreage}
             onChange={(e) => setAcreage(e.target.value)}
           />
         </div>
-      </div>
-
-      <div className="form-field">
-        <span className="form-label">Experiences You Wish to Host</span>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '0.25rem' }}>
-          {OFFERING_OPTIONS.map((item) => {
-            const active = offerings.includes(item);
-            return (
-              <label
-                key={item}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  padding: '0.5rem 0.9rem',
-                  borderRadius: 'var(--radius-pill)',
-                  border: `1px solid ${active ? 'var(--color-forest)' : 'var(--color-border-strong)'}`,
-                  backgroundColor: active ? 'var(--color-sage)' : 'var(--color-surface)',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                <input
-                  type="checkbox"
-                  checked={active}
-                  onChange={() => toggleOffering(item)}
-                  style={{ accentColor: 'var(--color-forest)' }}
-                />
-                {item}
-              </label>
-            );
-          })}
+        <div>
+          <span className={labelClasses}>Experiences You Wish to Host</span>
+          <div className="flex flex-wrap gap-2 pt-0.5">
+            {OFFERING_OPTIONS.map((item) => {
+              const active = offerings.includes(item);
+              return (
+                <label
+                  key={item}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[7px] border px-2.5 py-1.5 text-[12px] font-semibold leading-none transition-colors ${
+                    active
+                      ? 'border-[#B9CFA0] bg-[#E5F0D2] text-[#153C1B]'
+                      : 'border-[#DCDAD0] bg-[#FBFAF5] text-[#2F3E33] hover:border-[#B8C6A7]'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={active}
+                    onChange={() => toggleOffering(item)}
+                    className="h-3.5 w-3.5 rounded accent-[#104416]"
+                  />
+                  {item}
+                </label>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      <div className="form-field">
-        <label className="form-label" htmlFor="partner-desc">
-          Tell Us About Your Land &amp; Practices *
+      {/* Row 5: Tell Us About Your Land & Practices */}
+      <div>
+        <label className={labelClasses} htmlFor="partner-desc">
+          Tell Us About Your Land &amp; Practices <span className="text-[#4B6B2B]">*</span>
         </label>
         <textarea
           id="partner-desc"
           rows={4}
-          className="form-textarea"
-          placeholder="Describe your crops, ecological practices, visitor facilities, and best seasonsâ€¦"
+          className="h-[108px] w-full resize-y rounded-[8px] border border-[#D8D6CB] bg-[#FBFAF5] px-3.5 py-2.5 text-[14px] leading-[1.55] text-[#1D2A22] placeholder:text-[#8E958A] outline-none transition-colors focus:border-[#1B4A23] focus:bg-white focus:ring-2 focus:ring-[#1B4A23]/12"
+          placeholder="Describe your crops, ecological practices, visitor facilities, and best seasons…"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
@@ -279,16 +262,25 @@ export function PartnerApplicationForm() {
         </div>
       ) : null}
 
-      <Button type="submit" disabled={status === 'submitting'}>
-        {status === 'submitting' ? (
-          <>
-            <Loader2 size={16} aria-hidden="true" />
-            Submittingâ€¦
-          </>
-        ) : (
-          'Submit Partner Application'
-        )}
-      </Button>
+      <div className="pt-1">
+        <button
+          type="submit"
+          disabled={status === 'submitting'}
+          className="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#104416] px-7 text-[13.5px] font-semibold uppercase tracking-[0.06em] !text-white transition-colors hover:bg-[#0B3310] hover:!text-white focus-visible:!text-white active:!text-white disabled:cursor-not-allowed disabled:opacity-65 md:w-[66%]"
+        >
+          {status === 'submitting' ? (
+            <>
+              <Loader2 size={16} className="animate-spin" aria-hidden="true" />
+              Submitting…
+            </>
+          ) : (
+            <>
+              Submit Partner Application
+              <ChevronRight size={17} strokeWidth={2.2} aria-hidden="true" />
+            </>
+          )}
+        </button>
+      </div>
     </form>
   );
 }
