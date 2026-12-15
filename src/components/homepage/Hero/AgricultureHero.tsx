@@ -5,7 +5,6 @@ import { useNavigate } from 'react-router-dom';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { HeroBackground } from './HeroBackground';
 import { HeroContent } from './HeroContent';
-import { HeroNavbar } from './HeroNavbar';
 import { HeroVideoModal } from './HeroVideoModal';
 import { HERO_MEDIA_DEFAULTS } from './hero.data';
 
@@ -81,8 +80,6 @@ export function AgricultureHero({
 
   return (
     <div ref={heroRef} className="agriculture-hero-shell">
-      <HeroNavbar />
-
       <section
         className="agriculture-hero"
         aria-label="Kuku Partner — Farming Solutions for a Greener Tomorrow"
