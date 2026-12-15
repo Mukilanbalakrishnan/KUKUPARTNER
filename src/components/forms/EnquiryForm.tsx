@@ -1,4 +1,4 @@
-﻿import { CheckCircle2, Loader2 } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { submitEnquiry } from '../../services/api';
 import type { EnquiryResponse, EnquiryType } from '../../types';
@@ -22,7 +22,7 @@ export function EnquiryForm({
   referenceSlug,
   submitLabel = 'Submit Enquiry',
   heading = 'Send an Enquiry',
-  subtitle = 'Guest enquiries are welcome â€” no account required. Our team coordinates availability directly with the host partner.',
+  subtitle = 'Guest enquiries are welcome — no account required. Our team coordinates availability directly with the host partner.',
 }: EnquiryFormProps) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -151,7 +151,7 @@ export function EnquiryForm({
             type="text"
             autoComplete="name"
             className="form-input"
-            placeholder="e.g. Meera Nairâ€¦"
+            placeholder="e.g. Meera Nair…"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             required
@@ -170,7 +170,7 @@ export function EnquiryForm({
             autoComplete="email"
             spellCheck={false}
             className="form-input"
-            placeholder="you@domain.exampleâ€¦"
+            placeholder="you@domain.example…"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -179,7 +179,7 @@ export function EnquiryForm({
         </div>
       </div>
 
-      <div className="form-grid-2">
+      <div className={showOrgField ? 'form-grid-2' : 'form-field'}>
         <div className="form-field">
           <label className="form-label" htmlFor={`phone-${enquiryType}`}>
             Phone / WhatsApp *
@@ -190,7 +190,7 @@ export function EnquiryForm({
             type="tel"
             autoComplete="tel"
             className="form-input"
-            placeholder="+91 98000 00000â€¦"
+            placeholder="+91 98000 00000…"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             required
@@ -210,7 +210,7 @@ export function EnquiryForm({
               name="organisationName"
               type="text"
               className="form-input"
-              placeholder="Institution or company nameâ€¦"
+              placeholder="Institution or company name…"
               value={organisationName}
               onChange={(e) => setOrganisationName(e.target.value)}
               required
@@ -229,7 +229,7 @@ export function EnquiryForm({
               name="groupSize"
               type="text"
               className="form-input"
-              placeholder="e.g. 4 adults, 2 childrenâ€¦"
+              placeholder="e.g. 4 adults, 2 children…"
               value={groupSize}
               onChange={(e) => setGroupSize(e.target.value)}
             />
@@ -280,7 +280,7 @@ export function EnquiryForm({
                 name="ageGroup"
                 type="text"
                 className="form-input"
-                placeholder="e.g. Grades 8â€“10, 35 studentsâ€¦"
+                placeholder="e.g. Grades 8–10, 35 students…"
                 value={ageGroup}
                 onChange={(e) => setAgeGroup(e.target.value)}
               />
@@ -295,7 +295,7 @@ export function EnquiryForm({
                 name="groupSize"
                 type="text"
                 className="form-input"
-                placeholder="e.g. 18 participantsâ€¦"
+                placeholder="e.g. 18 participants…"
                 value={groupSize}
                 onChange={(e) => setGroupSize(e.target.value)}
               />
@@ -313,7 +313,7 @@ export function EnquiryForm({
           name="message"
           rows={4}
           className="form-textarea"
-          placeholder="Share preferred focus areas, dietary notes, accessibility needs, or questionsâ€¦"
+          placeholder="Share preferred focus areas, dietary notes, accessibility needs, or questions…"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           required
@@ -332,13 +332,13 @@ export function EnquiryForm({
           {status === 'submitting' ? (
             <>
               <Loader2 size={16} aria-hidden="true" />
-              Sendingâ€¦
+              Sending…
             </>
           ) : (
             submitLabel
           )}
         </Button>
-        <p className="form-note">Manual confirmation Â· No online payment required</p>
+        <p className="form-note">Manual confirmation · No online payment required</p>
       </div>
     </form>
   );

@@ -1,8 +1,8 @@
-import { ArrowUpRight, Clock, MapPin, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, Clock, GraduationCap, Heart, Home, MapPin, ShieldCheck, Sprout, Users, Utensils } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Experience } from '../../types';
-import { TiltCard } from '../animations/TiltCard';
-import { Badge } from '../common/Badge';
+import { BotanicalFoliage } from '../common/BotanicalFoliage';
 import { SafeImage } from '../common/SafeImage';
 
 const CATEGORY_LABELS: Record<Experience['category'], string> = {
@@ -13,136 +13,109 @@ const CATEGORY_LABELS: Record<Experience['category'], string> = {
   'group-experiences': 'Group Experience',
 };
 
+function CategoryIcon({ category }: { category: Experience['category'] }) {
+  switch (category) {
+    case 'education':
+      return <GraduationCap size={13} aria-hidden="true" />;
+    case 'group-experiences':
+      return <Users size={13} aria-hidden="true" />;
+    case 'farm-stays':
+      return <Home size={13} aria-hidden="true" />;
+    case 'workshops':
+      return <Utensils size={13} aria-hidden="true" />;
+    default:
+      return <Sprout size={13} aria-hidden="true" />;
+  }
+}
+
+function formatCompactDuration(duration: string): string {
+  const base = duration.split('(')[0].trim();
+  return base.replace(/2 Nights\s*\/\s*3 Days/i, '2N / 3D').replace(/Full Day/i, '1 Day');
+}
+
+function formatCompactAudience(audience: string): string {
+  return audience
+    .replace('Schools & Colleges', 'Schools')
+    .replace('Corporate Groups', 'Corporate')
+    .replace('Solo & Couples', 'Couples');
+}
+
 export function ExperienceCard({ experience }: { experience: Experience }) {
   const detailPath = `/experiences/${experience.slug}`;
+  const [liked, setLiked] = useState(false);
 
   return (
-    <TiltCard>
-      <article
-        className="card-surface"
-        style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', height: '100%' }}
-      >
-        <Link
-          to={detailPath}
-          className="media-frame"
-          style={{
-            borderRadius: 0,
-            aspectRatio: '16 / 10',
-            display: 'block',
-          }}
-        >
+    <article className="exp-card">
+      <div className="exp-card-media">
+        <Link to={detailPath} style={{ display: 'block', width: '100%', height: '100%' }}>
           <SafeImage src={experience.coverImage} alt={experience.title} />
         </Link>
-
-        <div
-          style={{
-            padding: '1.15rem 1.25rem',
-            display: 'flex',
-            flexDirection: 'column',
-            flex: 1,
-            gap: '0.65rem',
-          }}
+        <span className="exp-card-badge">
+          <CategoryIcon category={experience.category} />
+          {CATEGORY_LABELS[experience.category]}
+        </span>
+        <button
+          type="button"
+          className="exp-card-fav"
+          aria-label={liked ? 'Remove from saved' : 'Save experience'}
+          aria-pressed={liked}
+          onClick={() => setLiked((prev) => !prev)}
         >
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '0.5rem',
-            }}
-          >
-            <Badge tone="sage">{CATEGORY_LABELS[experience.category]}</Badge>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.3rem',
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                color: 'var(--color-leaf)',
-              }}
-            >
-              <ShieldCheck size={14} aria-hidden="true" />
-              {experience.verificationLevel}
+          <Heart
+            size={15}
+            fill={liked ? '#A63A2B' : 'none'}
+            color={liked ? '#A63A2B' : '#103D2B'}
+            aria-hidden="true"
+          />
+        </button>
+        <div className="exp-card-corner-leaf" aria-hidden="true">
+          <BotanicalFoliage variant="corner-sprig" />
+        </div>
+      </div>
+
+      <div className="exp-card-body">
+        <div className="exp-card-meta-row">
+          <span className="exp-card-location">
+            <MapPin size={13} aria-hidden="true" />
+            {experience.district}
+          </span>
+          <span className="exp-card-verified">
+            <ShieldCheck size={13} aria-hidden="true" />
+            {experience.verificationLevel}
+          </span>
+        </div>
+
+        <h3 className="exp-card-title">
+          <Link to={detailPath}>{experience.title}</Link>
+        </h3>
+
+        <p className="exp-card-summary">{experience.summary}</p>
+
+        <div className="exp-card-footer">
+          <div className="exp-card-specs">
+            <span className="exp-card-spec-item">
+              <Clock size={12} aria-hidden="true" />
+              {formatCompactDuration(experience.duration)}
+            </span>
+            <span className="exp-card-spec-item">
+              <Users size={12} aria-hidden="true" />
+              {formatCompactAudience(experience.suitableAudience[0])}
             </span>
           </div>
 
-          <div>
-            <h3 className="heading-sm" style={{ marginBottom: '0.35rem' }}>
-              <Link to={detailPath}>{experience.title}</Link>
-            </h3>
-            <p
-              style={{
-                margin: 0,
-                fontSize: '0.85rem',
-                color: 'var(--color-muted)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-              }}
-            >
-              <MapPin size={14} aria-hidden="true" />
-              {experience.district} · {experience.farmName}
-            </p>
-          </div>
-
-          <p className="line-clamp-2" style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text)', lineHeight: 1.55 }}>
-            {experience.summary}
-          </p>
-
-          <div
-            style={{
-              marginTop: 'auto',
-              paddingTop: '1rem',
-              borderTop: '1px solid var(--color-border)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '0.75rem',
-              fontSize: '0.825rem',
-              color: 'var(--color-muted)',
-            }}
-          >
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                <Clock size={14} aria-hidden="true" />
-                {experience.duration.split('(')[0].trim()}
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                <Users size={14} aria-hidden="true" />
-                {experience.suitableAudience[0]}
-              </span>
-            </div>
-
-            <span className="tabular-nums" style={{ fontWeight: 700, color: 'var(--color-forest)' }}>
+          <div className="exp-card-price-row">
+            <span className="exp-card-price tabular-nums">
               {experience.indicativePrice !== null
                 ? `From ₹${experience.indicativePrice.toLocaleString('en-IN')}`
-                : 'Request Quote'}
+                : 'Enquiry-led'}
             </span>
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              fontSize: '0.8rem',
-              color: 'var(--color-leaf)',
-              fontWeight: 600,
-            }}
-          >
-            <span>{experience.enquiryStatus}</span>
-            <Link
-              to={detailPath}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
-            >
-              View details <ArrowUpRight size={15} aria-hidden="true" />
+            <Link to={detailPath} className="exp-card-cta">
+              View Details
+              <ArrowRight size={13} aria-hidden="true" />
             </Link>
           </div>
         </div>
-      </article>
-    </TiltCard>
+      </div>
+    </article>
   );
 }

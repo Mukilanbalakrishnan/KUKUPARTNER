@@ -9,7 +9,7 @@ export function FooterCopyright() {
       <span className="footer-copyright-divider" aria-hidden="true" />
       <span>
         Designed &amp; Developed by{' '}
-        <Link to="/about">Kuku Partner</Link>
+        <Link to="/about">Uyar Technologies</Link>
       </span>
     </div>
   );

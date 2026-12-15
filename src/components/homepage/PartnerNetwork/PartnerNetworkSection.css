@@ -376,8 +376,9 @@
 /* Mobile (< 768px) */
 @media (max-width: 767px) {
   .partner-network-section {
-    padding: 28px 20px 70px;
-    border-radius: 20px;
+    padding: 28px 20px 12px;
+    border-radius: 20px 20px 0 0;
+    margin-bottom: 0;
   }
 
   .partner-heading {
@@ -413,12 +414,9 @@
     margin-top: 24px;
   }
 
-  .partner-bottom-waves {
-    height: 12%;
-  }
-
+  .partner-bottom-waves,
   .partner-bottom-landscape {
-    height: 8%;
+    display: none;
   }
 }
 

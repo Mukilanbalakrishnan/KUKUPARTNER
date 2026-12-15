@@ -9,6 +9,7 @@ import type { ServiceItem } from './servicesData';
 interface ServiceCardProps {
   service: ServiceItem;
   onSelect?: (service: ServiceItem) => void;
+  isMobileActive?: boolean;
 }
 
 const ORGANIC_SHAPE_PATHS = [
@@ -56,7 +57,11 @@ function CardBotanicalSprig() {
   );
 }
 
-export function ServiceCard({ service, onSelect }: ServiceCardProps) {
+export function ServiceCard({
+  service,
+  onSelect,
+  isMobileActive = false,
+}: ServiceCardProps) {
   const uid = useId().replace(/:/g, '');
   const clipId = `serviceOrganicShape-${uid}`;
   const variantIndex = (service.shapeVariant ?? 0) % ORGANIC_SHAPE_PATHS.length;
@@ -66,7 +71,7 @@ export function ServiceCard({ service, onSelect }: ServiceCardProps) {
     <article
       className={`services-ref-card js-services-card ${
         service.featured ? 'services-ref-card--featured' : ''
-      }`}
+      } ${isMobileActive ? 'is-mobile-active' : ''}`}
     >
       <svg width="0" height="0" className="services-ref-clip-defs" aria-hidden="true">
         <defs>
