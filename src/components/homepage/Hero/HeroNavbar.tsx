@@ -1,26 +1,52 @@
 import {
   ArrowRight,
-  Bell,
-  ChevronDown,
   Menu,
-  Package,
   Phone,
-  Search,
-  ShoppingCart,
   Sprout,
-  User,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { HERO_NAV_LINKS, HERO_SERVICE_DROPDOWN_ITEMS } from './hero.data';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { HERO_NAV_LINKS } from './hero.data';
 
 export function HeroNavbar() {
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const { pathname } = useLocation();
 
-  return (
-    <header className="hero-navbar-wrap js-hero-nav">
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handlePointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setMobileOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const isRouteActive = (to: string) => {
+    if (to === '/') return pathname === '/';
+    return pathname === to || pathname.startsWith(`${to}/`);
+  };
+
+  const navbarEl = (
+    <header ref={navRef} className="hero-navbar-wrap js-hero-nav">
       <nav className="hero-navbar" aria-label="Main navigation">
         {/* Left: Kuku Partner Brand + Divider */}
         <div className="hero-nav-brand-group">
@@ -38,78 +64,20 @@ export function HeroNavbar() {
 
         {/* Center: Navigation Links */}
         <ul className="hero-nav-links">
-          {HERO_NAV_LINKS.map((item) =>
-            item.dropdownItems ? (
-              <li
-                key={item.label}
-                className="hero-nav-dropdown-wrap"
-                onMouseEnter={() => setOpenDropdown(item.label)}
-                onMouseLeave={() => setOpenDropdown(null)}
+          {HERO_NAV_LINKS.map((item) => (
+            <li key={item.label}>
+              <Link
+                to={item.to}
+                className={`hero-nav-link ${isRouteActive(item.to) ? 'active' : ''}`}
               >
-                <button
-                  type="button"
-                  className="hero-nav-link hero-nav-dropdown-trigger"
-                  aria-expanded={openDropdown === item.label}
-                  onClick={() =>
-                    setOpenDropdown((prev) => (prev === item.label ? null : item.label))
-                  }
-                >
-                  <span>{item.label}</span>
-                  <ChevronDown size={13} strokeWidth={2.2} aria-hidden="true" />
-                </button>
-
-                {openDropdown === item.label && (
-                  <div className="hero-nav-dropdown-menu" role="menu">
-                    {item.dropdownItems.map((sub) => (
-                      <Link
-                        key={`${item.label}-${sub.label}`}
-                        to={sub.to}
-                        role="menuitem"
-                        className="hero-nav-dropdown-item"
-                        onClick={() => setOpenDropdown(null)}
-                      >
-                        {sub.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </li>
-            ) : (
-              <li key={item.label}>
-                <Link
-                  to={item.to}
-                  className={`hero-nav-link ${item.active ? 'active' : ''}`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            )
-          )}
+                {item.label}
+              </Link>
+            </li>
+          ))}
         </ul>
 
-        {/* Right: Utility Icons & Action Pills */}
+        {/* Right: Action Pill & Mobile Toggle */}
         <div className="hero-nav-actions">
-          <Link to="/experiences" className="hero-nav-icon-btn" aria-label="Search products and experiences">
-            <Search size={17} strokeWidth={1.9} aria-hidden="true" />
-          </Link>
-
-          <Link to="/experiences" className="hero-nav-icon-btn" aria-label="Products & cart">
-            <ShoppingCart size={17} strokeWidth={1.9} aria-hidden="true" />
-          </Link>
-
-          <Link to="/faq" className="hero-nav-icon-btn" aria-label="Updates and FAQs">
-            <Bell size={17} strokeWidth={1.9} aria-hidden="true" />
-          </Link>
-
-          <Link to="/contact" className="hero-track-button">
-            <Package size={14} strokeWidth={1.9} aria-hidden="true" />
-            <span>Track Order</span>
-          </Link>
-
-          <Link to="/become-a-partner" className="hero-account-button" aria-label="Partner account">
-            <User size={15} strokeWidth={1.9} aria-hidden="true" />
-          </Link>
-
           <Link to="/contact" className="hero-consultation-button">
             <Phone size={13} strokeWidth={2} aria-hidden="true" />
             <span>Book a Free Consultation</span>
@@ -135,24 +103,12 @@ export function HeroNavbar() {
             <Link
               key={item.label}
               to={item.to}
-              className="hero-mobile-link"
+              className={`hero-mobile-link ${isRouteActive(item.to) ? 'active' : ''}`}
               onClick={() => setMobileOpen(false)}
             >
               {item.label}
             </Link>
           ))}
-          <div className="hero-mobile-sub">
-            {HERO_SERVICE_DROPDOWN_ITEMS.map((sub) => (
-              <Link
-                key={sub.to}
-                to={sub.to}
-                className="hero-mobile-sublink"
-                onClick={() => setMobileOpen(false)}
-              >
-                {sub.label}
-              </Link>
-            ))}
-          </div>
           <Link
             to="/contact"
             className="hero-consultation-button mt-2 w-full justify-center"
@@ -166,4 +122,10 @@ export function HeroNavbar() {
       )}
     </header>
   );
+
+  if (typeof document !== 'undefined') {
+    return createPortal(navbarEl, document.body);
+  }
+
+  return navbarEl;
 }
