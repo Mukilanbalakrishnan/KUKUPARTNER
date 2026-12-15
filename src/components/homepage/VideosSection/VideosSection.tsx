@@ -107,6 +107,50 @@ export function VideosSection({
       <VideosBackground landscapeUrl={landscapeUrl} />
       <DecorativeFilmstrip />
 
+      {/* Mobile-only unified continuous background extending behind intro & carousel */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#FAF8F0] md:hidden"
+        aria-hidden="true"
+      >
+        <svg
+          className="h-full w-full"
+          viewBox="0 0 430 900"
+          preserveAspectRatio="none"
+        >
+          {/* Layered sage-green curve */}
+          <path
+            d="M430 0 L430 785 C330 745, 195 795, 0 845 L0 790 C120 755, 155 620, 145 470 C138 355, 165 215, 228 118 C275 46, 355 18, 430 0 Z"
+            fill="#CFE2A9"
+            opacity="0.72"
+          />
+          {/* Continuous organic dark forest-green curved background */}
+          <path
+            d="M430 0 L430 755 C320 725, 190 770, 35 815 C140 740, 178 605, 170 465 C164 352, 188 218, 248 128 C295 58, 365 26, 430 0 Z"
+            fill="#0D3B24"
+          />
+          {/* Smooth green-to-cream bottom transition waves */}
+          <path
+            d="M0 840 C115 790, 245 845, 365 815 C395 808, 415 800, 430 792 L430 900 L0 900 Z"
+            fill="#95BF60"
+            opacity="0.32"
+          />
+          <path
+            d="M0 865 C130 822, 260 875, 430 832 L430 900 L0 900 Z"
+            fill="#FAF8F0"
+          />
+        </svg>
+
+        {/* Subtle bottom-left curved filmstrip decoration */}
+        <div
+          className="absolute bottom-6 -left-6 flex gap-1 rounded-xl bg-[#103D2B]/20 p-1.5 backdrop-blur-[1px]"
+          style={{ transform: 'rotate(-14deg)' }}
+        >
+          <span className="h-7 w-9 rounded bg-[#95BF60]/35" />
+          <span className="h-7 w-9 rounded bg-[#95BF60]/25" />
+          <span className="h-7 w-9 rounded bg-[#95BF60]/20" />
+        </div>
+      </div>
+
       <div className="videos-ref-layout">
         <VideosIntro
           watchAllHref={watchAllHref}

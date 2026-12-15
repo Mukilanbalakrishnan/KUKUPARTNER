@@ -128,7 +128,7 @@ export function CorporateGroupsPage() {
       </section>
 
       {/* Quotation Form */}
-      <section id="corporate-quote" className="section section--cream">
+      <section id="corporate-quote" className="section section--cream page-footer-blend">
         <div className="container" style={{ maxWidth: '54rem' }}>
           <div className="card-surface" style={{ padding: 'clamp(1.5rem, 4vw, 3rem)' }}>
             <EnquiryForm

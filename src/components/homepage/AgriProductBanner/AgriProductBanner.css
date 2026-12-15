@@ -25,13 +25,11 @@
   max-height: 330px;
   border-radius: clamp(20px, 3vw, 42px);
   overflow: hidden;
-  background: linear-gradient(
-    110deg,
-    #FAFBF4 0%,
-    #F8FBED 38%,
-    #EDF6D5 72%,
-    #DCEFA8 100%
-  );
+  background: linear-gradient(110deg,
+      #FAFBF4 0%,
+      #F8FBED 38%,
+      #EDF6D5 72%,
+      #DCEFA8 100%);
   box-shadow:
     0 15px 35px rgba(63, 102, 18, 0.12),
     0 3px 10px rgba(63, 102, 18, 0.06);
@@ -475,7 +473,108 @@
   }
 }
 
+@media (max-width: 767px) {
+  .agri-banner-wrapper {
+    padding: 10px 12px !important;
+  }
+
+  .agri-product-banner {
+    display: grid !important;
+    grid-template-columns: 1.18fr 0.82fr !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 16px 14px 14px !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+  }
+
+  .agri-banner-content {
+    position: relative !important;
+    z-index: 3 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .agri-season-badge {
+    font-size: 9.5px !important;
+    padding: 3px 9px !important;
+    margin-bottom: 6px !important;
+    gap: 4px !important;
+  }
+
+  .agri-banner-heading {
+    font-size: clamp(18px, 5vw, 22px) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 6px !important;
+  }
+
+  .agri-banner-description {
+    font-size: 11px !important;
+    line-height: 1.38 !important;
+    margin-bottom: 10px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden !important;
+  }
+
+  .agri-banner-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .agri-shop-button {
+    font-size: 11px !important;
+    padding: 7px 12px !important;
+    gap: 5px !important;
+    min-height: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .agri-how-button {
+    font-size: 11px !important;
+    padding: 5px 8px !important;
+    gap: 4px !important;
+    min-height: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .agri-product-composition {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: clamp(126px, 34vw, 156px) !important;
+    justify-self: end !important;
+    transform: none !important;
+    z-index: 2 !important;
+  }
+
+  .agri-benefit-cards {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    margin-top: 6px !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+
+  .agri-benefit-card {
+    padding: 10px 6px !important;
+    border-radius: 12px !important;
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+    text-align: center !important;
+    min-height: 0 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   .agri-shop-button,
   .agri-shop-arrow,
   .agri-how-button {
