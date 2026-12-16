@@ -135,13 +135,13 @@ export function CSRProjectsPage() {
       <section className="relative overflow-hidden bg-[#F8F7F0] px-5 pt-10 pb-12 sm:px-8 lg:pt-12 lg:pb-14 page-footer-blend">
         {/* Top-left & top-right botanical foliage tucked in outer gutters */}
         <img
-          src="/images/botanical/vertical-leaf-branch.png"
+          src="/images/botanical/vertical-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-4 -left-10 z-0 hidden h-[160px] w-[115px] rotate-12 select-none object-contain opacity-65 mix-blend-multiply xl:block"
         />
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-2 -right-6 z-0 hidden h-[135px] w-[145px] -rotate-12 select-none object-contain opacity-75 mix-blend-multiply xl:block"

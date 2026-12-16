@@ -21,7 +21,7 @@ const FARM_PILLARS = [
     region: 'Kongu & Sahyadri Pastures',
     description:
       'Meet indigenous cattle breeds on rotational pastures, observe morning milking ethics, and learn cultured bilona ghee craft.',
-    image: '/images/farm-rhythm-dairy.jpg',
+    image: '/images/farm-rhythm-dairy.webp',
   },
   {
     num: '02',
@@ -29,7 +29,7 @@ const FARM_PILLARS = [
     region: 'Pollachi & Mulshi Homesteads',
     description:
       'Walk chemical-free vegetable beds, inspect vermicompost pits, and harvest seasonal greens straight from living topsoil.',
-    image: '/images/farm-rhythm-organic.jpg',
+    image: '/images/farm-rhythm-organic.webp',
   },
   {
     num: '03',
@@ -37,7 +37,7 @@ const FARM_PILLARS = [
     region: 'Kotagiri & Western Ghats',
     description:
       'Trace multi-tier pepper, cardamom, mango, and orthodox tea slopes where forest canopy supports resilient yields.',
-    image: '/images/farm-rhythm-nilgiri.jpg',
+    image: '/images/farm-rhythm-nilgiri.webp',
   },
   {
     num: '04',
@@ -45,13 +45,13 @@ const FARM_PILLARS = [
     region: 'Thanjavur, Tamil Nadu',
     description:
       'Explore heritage Tamil paddy bunds, duck-integrated wetland plots, and community seed banks with resident stewards.',
-    image: '/images/farm-rhythm-paddy.jpg',
+    image: '/images/farm-rhythm-paddy.webp',
   },
 ] as const;
 
 const VISIT_CARD_IMAGES: Record<string, string> = {
-  'morning-shade-coffee-spice-trail': '/images/farm-visit-coffee-spice.jpg',
-  'living-soil-dairy-homestead-day': '/images/farm-visit-gir-cattle.jpg',
+  'morning-shade-coffee-spice-trail': '/images/farm-visit-coffee-spice.webp',
+  'living-soil-dairy-homestead-day': '/images/farm-visit-gir-cattle.webp',
 };
 
 function FarmVisitHorizontalCard({ experience }: { experience: Experience }) {
@@ -504,7 +504,7 @@ export function FarmVisitsPage() {
           className="pointer-events-none absolute inset-0 z-0 select-none will-change-transform"
         >
           <img
-            src="/images/farm-visits-cinematic-hero.jpg"
+            src="/images/farm-visits-cinematic-hero.webp"
             alt="South Indian organic countryside farm at golden sunrise with grazing indigenous cattle, heritage tree, misty mountains, coconut palms, and a traditional tiled-roof farmhouse"
             fetchPriority="high"
             className="!h-full !w-full object-cover object-center"
@@ -999,7 +999,7 @@ export function FarmVisitsPage() {
             {/* Left Authentic Family Lifestyle Photo */}
             <div className="overflow-hidden rounded-[20px] shadow-[0_12px_32px_-16px_rgba(24,44,28,0.16)]">
               <img
-                src="/images/farm-visit-family-experience.jpg"
+                src="/images/farm-visit-family-experience.webp"
                 alt="Elderly South Indian farmer explaining organic vegetable crops to a visiting family in sunlit farmland"
                 className="h-[290px] w-full object-cover object-center sm:h-[360px] lg:h-full lg:max-h-[540px]"
               />

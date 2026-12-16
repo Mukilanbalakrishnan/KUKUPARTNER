@@ -24,7 +24,7 @@ export function HeroBackground({
       {/* Realistic corner foliage framing from public/leaf */}
       <div className="hero-foreground-leaf hero-foreground-top-left" aria-hidden="true">
         <img
-          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="eager"
@@ -34,7 +34,7 @@ export function HeroBackground({
 
       <div className="hero-foreground-leaf hero-foreground-left" aria-hidden="true">
         <img
-          src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.png"
+          src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="eager"
@@ -44,7 +44,7 @@ export function HeroBackground({
 
       <div className="hero-foreground-leaf hero-foreground-right" aria-hidden="true">
         <img
-          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.png"
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="eager"

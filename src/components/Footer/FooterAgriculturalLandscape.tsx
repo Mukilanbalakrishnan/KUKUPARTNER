@@ -7,7 +7,7 @@ interface FooterAgriculturalLandscapeProps {
 
 export function FooterAgriculturalLandscape({
   primaryImage = '/assets/footer/agricultural-panorama.webp',
-  fallbackImage = '/assets/testimonials/testimonials-farmland-panorama.jpg',
+  fallbackImage = '/assets/testimonials/testimonials-farmland-panorama.webp',
 }: FooterAgriculturalLandscapeProps) {
   const uid = useId().replace(/:/g, '');
   const clipId = `footerLandscapeClip-${uid}`;

@@ -104,7 +104,7 @@ export function VideosIntro({
               style={{ transform: 'perspective(500px) rotateY(-12deg) rotate(3deg)' }}
             >
               <img
-                src="/assets/farm-map/farm-research-dindigul.jpg"
+                src="/assets/farm-map/farm-research-dindigul.webp"
                 alt=""
                 className="h-full w-full object-cover"
               />
@@ -116,7 +116,7 @@ export function VideosIntro({
               style={{ transform: 'perspective(500px) rotateY(-10deg) rotate(1deg)' }}
             >
               <img
-                src="/assets/testimonials/testimonial-farmer-ramesh.jpg"
+                src="/assets/testimonials/testimonial-farmer-ramesh.webp"
                 alt=""
                 className="h-full w-full object-cover"
               />
@@ -128,7 +128,7 @@ export function VideosIntro({
               style={{ transform: 'perspective(520px) rotateY(-8deg) rotate(-2deg)' }}
             >
               <img
-                src="/assets/testimonials/testimonial-card-sunrise.jpg"
+                src="/assets/testimonials/testimonial-card-sunrise.webp"
                 alt=""
                 className="h-full w-full object-cover"
               />
@@ -149,17 +149,17 @@ export function VideosIntro({
               </div>
               <div className="flex gap-1">
                 <img
-                  src="/assets/farm-map/farm-organic-erode.jpg"
+                  src="/assets/farm-map/farm-organic-erode.webp"
                   alt=""
                   className="h-9 w-11 rounded-[4px] object-cover ring-1 ring-white/25"
                 />
                 <img
-                  src="/assets/experiences/experience-fresh-harvest.jpg"
+                  src="/assets/experiences/experience-fresh-harvest.webp"
                   alt=""
                   className="h-9 w-11 rounded-[4px] object-cover ring-1 ring-white/25"
                 />
                 <img
-                  src="/assets/testimonials/testimonial-card-sunrise.jpg"
+                  src="/assets/testimonials/testimonial-card-sunrise.webp"
                   alt=""
                   className="h-9 w-11 rounded-[4px] object-cover ring-1 ring-white/25"
                 />

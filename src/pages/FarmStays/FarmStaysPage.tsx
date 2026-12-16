@@ -676,7 +676,7 @@ export function FarmStaysPage() {
       >
         {/* 6. Faint pale sage-green watercolor silhouettes along outer section edges */}
         <img
-          src="/images/botanical/watercolor-foliage.png"
+          src="/images/botanical/watercolor-foliage.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-4 left-0 z-0 h-auto w-full select-none object-contain object-top opacity-75 mix-blend-multiply"
@@ -830,7 +830,7 @@ export function FarmStaysPage() {
               >
                 {/* 1. Hanging climbing vine — upper-left behind first cottage card */}
                 <img
-                  src="/images/botanical/climbing-vine.png"
+                  src="/images/botanical/climbing-vine.webp"
                   alt=""
                   className="mix-blend-multiply"
                   style={{
@@ -845,7 +845,7 @@ export function FarmStaysPage() {
                 />
                 {/* 2. Monstera + palm frond — lower-left behind first cottage card */}
                 <img
-                  src="/images/botanical/monstera-palm-left.png"
+                  src="/images/botanical/monstera-palm-left.webp"
                   alt=""
                   className="mix-blend-multiply"
                   style={{
@@ -860,7 +860,7 @@ export function FarmStaysPage() {
                 />
                 {/* 3. Small hanging branch — between first and second cards */}
                 <img
-                  src="/images/botanical/small-leaf-branch.png"
+                  src="/images/botanical/small-leaf-branch.webp"
                   alt=""
                   className="mix-blend-multiply"
                   style={{
@@ -875,7 +875,7 @@ export function FarmStaysPage() {
                 />
                 {/* 4. Vertical leafy branch — upper-right behind third cottage card */}
                 <img
-                  src="/images/botanical/vertical-leaf-branch.png"
+                  src="/images/botanical/vertical-leaf-branch.webp"
                   alt=""
                   className="mix-blend-multiply"
                   style={{
@@ -890,7 +890,7 @@ export function FarmStaysPage() {
                 />
                 {/* 5. Layered monstera + palm arrangement — lower-right behind third cottage card */}
                 <img
-                  src="/images/botanical/monstera-palm-right.png"
+                  src="/images/botanical/monstera-palm-right.webp"
                   alt=""
                   style={{
                     position: 'absolute',
@@ -1203,28 +1203,28 @@ export function FarmStaysPage() {
       <section className="relative overflow-x-clip bg-[#F1F0E5] px-5 py-9 sm:px-8 lg:py-10">
         {/* Subtle oversized watercolor foliage silhouette behind the vine */}
         <img
-          src="/images/botanical/watercolor-foliage.png"
+          src="/images/botanical/watercolor-foliage.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-0 z-0 hidden h-full w-[420px] select-none object-contain object-left opacity-[0.08] mix-blend-multiply sm:block"
         />
         {/* Hanging climbing vine along the extreme left edge */}
         <img
-          src="/images/botanical/climbing-vine.png"
+          src="/images/botanical/climbing-vine.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-2 -left-4 z-0 hidden h-[490px] w-[150px] select-none object-contain object-top mix-blend-multiply sm:block"
         />
         {/* Bottom-left botanical leafy branch */}
         <img
-          src="/images/botanical/vertical-leaf-branch.png"
+          src="/images/botanical/vertical-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-2 -left-4 z-0 hidden h-[220px] w-[160px] select-none object-contain mix-blend-multiply sm:block"
         />
         {/* Upper-right hanging botanical branch behind the form */}
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-2 -right-3 z-0 hidden h-[155px] w-[165px] -rotate-12 select-none object-contain mix-blend-multiply sm:block"
@@ -1272,7 +1272,7 @@ export function FarmStaysPage() {
             {/* Landscape Image Card filling left-column space below steps */}
             <div className="relative mt-5 min-h-[260px] flex-1 overflow-hidden rounded-[16px] shadow-[0_10px_28px_-12px_rgba(16,61,40,0.2)]">
               <SafeImage
-                src="/images/explore-hero-farm.jpg"
+                src="/images/explore-hero-farm.webp"
                 alt="Traditional South Indian farm cottage with terracotta roof overlooking misty Western Ghats"
                 className="absolute inset-0 !h-full !w-full object-cover object-center"
               />

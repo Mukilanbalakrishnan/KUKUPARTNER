@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type MutableRefObject,
   type ReactNode,
 } from 'react';
@@ -353,6 +354,19 @@ export function Hero3DScene({
 }) {
   const reducedMotion = useReducedMotion();
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   if (reducedMotion) {
     return null;
@@ -361,6 +375,7 @@ export function Hero3DScene({
   return (
     <WebGLErrorBoundary fallback={null}>
       <div
+        ref={containerRef}
         style={{
           position: 'absolute',
           inset: 0,
@@ -371,6 +386,7 @@ export function Hero3DScene({
       >
         <Suspense fallback={null}>
           <Canvas
+            frameloop={inView ? 'always' : 'demand'}
             dpr={[1, 1.5]}
             camera={{ position: [0, 0.6, 8.5], fov: 46, near: 0.1, far: 60 }}
             gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}

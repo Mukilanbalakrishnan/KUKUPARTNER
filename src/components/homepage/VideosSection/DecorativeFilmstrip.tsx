@@ -1,11 +1,11 @@
 import { useId } from 'react';
 
 const FILMSTRIP_FRAMES = [
-  { href: '/photos/image3.png', x: 12, y: 42, w: 94, h: 68, rot: -10 },
-  { href: '/images/partner-farmer.jpg', x: 118, y: 60, w: 94, h: 68, rot: 14 },
-  { href: '/photos/image1.png', x: 224, y: 94, w: 94, h: 68, rot: 10 },
-  { href: '/photos/image4.png', x: 332, y: 106, w: 94, h: 68, rot: -8 },
-  { href: '/images/hero-sunrise-forest.jpg', x: 440, y: 80, w: 96, h: 68, rot: -16 },
+  { href: '/photos/image3.webp', x: 12, y: 42, w: 94, h: 68, rot: -10 },
+  { href: '/images/partner-farmer.webp', x: 118, y: 60, w: 94, h: 68, rot: 14 },
+  { href: '/photos/image1.webp', x: 224, y: 94, w: 94, h: 68, rot: 10 },
+  { href: '/photos/image4.webp', x: 332, y: 106, w: 94, h: 68, rot: -8 },
+  { href: '/images/hero-sunrise-forest.webp', x: 440, y: 80, w: 96, h: 68, rot: -16 },
 ];
 
 const SPROCKET_TOP = [

@@ -50,7 +50,7 @@ export function VideosBackground(_props: VideosBackgroundProps) {
       {/* Layer 12: Realistic foreground botanical leaves from public/leaf */}
       <div className="videos-ref-foliage videos-ref-foliage--top-right" aria-hidden="true">
         <img
-          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           className="w-full h-auto block object-contain scale-x-[-1]"
           loading="lazy"
@@ -60,7 +60,7 @@ export function VideosBackground(_props: VideosBackgroundProps) {
 
       <div className="videos-ref-foliage videos-ref-foliage--upper-mid" aria-hidden="true">
         <img
-          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.png"
+          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"
@@ -70,7 +70,7 @@ export function VideosBackground(_props: VideosBackgroundProps) {
 
       <div className="videos-ref-foliage videos-ref-foliage--center-leaf" aria-hidden="true">
         <img
-          src="/leaf/Watercolor%20Green%20Leaf%20Branch-3.png"
+          src="/leaf/Watercolor%20Green%20Leaf%20Branch-3.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"
@@ -80,7 +80,7 @@ export function VideosBackground(_props: VideosBackgroundProps) {
 
       <div className="videos-ref-foliage videos-ref-foliage--bottom-right" aria-hidden="true">
         <img
-          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.png"
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"

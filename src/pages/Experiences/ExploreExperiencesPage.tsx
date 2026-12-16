@@ -180,7 +180,7 @@ export function ExploreExperiencesPage() {
       {/* 1. Full-Bleed Hero Section */}
       <section className="explore-hero">
         <img
-          src="/images/explore-hero-farm.jpg"
+          src="/images/explore-hero-farm.webp"
           alt="Lush green terraced Indian farm landscape with mountains and traditional farmhouse at sunrise"
           className="explore-hero-bg-photo"
         />
@@ -504,19 +504,19 @@ export function ExploreExperiencesPage() {
       {/* 4. Sustainability Benefits Section */}
       <section className="explore-benefits-section">
         <img
-          src="/images/explore-hero-farm.jpg"
+          src="/images/explore-hero-farm.webp"
           alt=""
           aria-hidden="true"
           className="explore-benefits-panorama"
         />
         <img
-          src="/images/botanical/climbing-vine.png"
+          src="/images/botanical/climbing-vine.webp"
           alt=""
           aria-hidden="true"
           className="explore-benefits-vine-left"
         />
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="explore-benefits-sprig-bl"
@@ -618,7 +618,7 @@ export function ExploreExperiencesPage() {
       {/* 5. Testimonials Section */}
       <section className="explore-testimonials-section">
         <img
-          src="/images/explore-hero-farm.jpg"
+          src="/images/explore-hero-farm.webp"
           alt=""
           aria-hidden="true"
           className="explore-testimonials-panorama"

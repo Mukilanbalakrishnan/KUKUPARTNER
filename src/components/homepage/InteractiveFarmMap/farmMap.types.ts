@@ -37,7 +37,7 @@ export const DEFAULT_FARM_LOCATIONS: FarmLocation[] = [
     category: 'nursery',
     description:
       'High-yield organic plant nursery raising heirloom saplings, shade-net seedlings, and native agroforestry stock.',
-    thumbnail: '/assets/farm-map/farm-nursery-coimbatore.jpg',
+    thumbnail: '/assets/farm-map/farm-nursery-coimbatore.webp',
     videoUrl: '/videos/sample-farm.mp4',
     acres: 45,
     cropVarieties: 40,
@@ -52,7 +52,7 @@ export const DEFAULT_FARM_LOCATIONS: FarmLocation[] = [
     category: 'farm-stays',
     description:
       'Regenerative vegetable plots, traditional red-tiled homesteads, and serene countryside farm-stay immersions.',
-    thumbnail: '/assets/farm-map/farm-organic-erode.jpg',
+    thumbnail: '/assets/farm-map/farm-organic-erode.webp',
     videoUrl: '/videos/sample-farm.mp4',
     acres: 85,
     cropVarieties: 18,
@@ -67,7 +67,7 @@ export const DEFAULT_FARM_LOCATIONS: FarmLocation[] = [
     category: 'farms',
     description:
       'Our largest farm with diverse crop cultivation, modern facilities, and hands-on farm experiences.',
-    thumbnail: '/assets/farm-map/farm-main-tiruppur.jpg',
+    thumbnail: '/assets/farm-map/farm-main-tiruppur.webp',
     videoUrl: '/videos/sample-farm.mp4',
     acres: 120,
     cropVarieties: 25,
@@ -83,7 +83,7 @@ export const DEFAULT_FARM_LOCATIONS: FarmLocation[] = [
     category: 'facilities',
     description:
       'Agricultural research center testing living-soil amendments, water-harvesting ponds, and climate-resilient crops.',
-    thumbnail: '/assets/farm-map/farm-research-dindigul.jpg',
+    thumbnail: '/assets/farm-map/farm-research-dindigul.webp',
     videoUrl: '/videos/sample-farm.mp4',
     acres: 65,
     cropVarieties: 32,

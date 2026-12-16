@@ -20,7 +20,7 @@ const SCHOOL_HERO_STATS = [
 const AGE_GROUPS = [
   {
     band: 'Primary (Grades 3 – 5)',
-    image: '/images/farm-visit-family-experience.jpg',
+    image: '/images/farm-visit-family-experience.webp',
     imageAlt: 'Primary school students exploring plants in a lush organic farm garden',
     focus: 'Sensory garden walks, seed germination, composting basics, and farm animal care.',
     outcomes: [
@@ -31,7 +31,7 @@ const AGE_GROUPS = [
   },
   {
     band: 'Middle & High School (Grades 6 – 12)',
-    image: '/photos/image3.png',
+    image: '/photos/image3.webp',
     imageAlt: 'Middle and high school students studying soil biology with a farm educator',
     focus: 'Soil biodiversity transects, water percolation, pollinator ecology, and food miles.',
     outcomes: [
@@ -42,7 +42,7 @@ const AGE_GROUPS = [
   },
   {
     band: 'Colleges & Universities',
-    image: '/images/farm-dairy-orchard.jpg',
+    image: '/images/farm-dairy-orchard.webp',
     imageAlt: 'College field study across agroforestry and homestead farm landscapes',
     focus: 'Agroforestry economics, heritage seed conservation, and rural watershed field studies.',
     outcomes: [
@@ -85,7 +85,7 @@ export function SchoolsCollegesPage() {
       <section className="relative mt-[64px] flex min-h-[500px] flex-col justify-between overflow-x-clip bg-[#052D1E] text-white">
         {/* Left lush forest backdrop */}
         <img
-          src="/images/hero-sunrise-forest.jpg"
+          src="/images/hero-sunrise-forest.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-45"
@@ -110,7 +110,7 @@ export function SchoolsCollegesPage() {
             </defs>
 
             <image
-              href="/photos/image3.png"
+              href="/photos/image3.webp"
               x="-340"
               y="0"
               width="1180"
@@ -131,25 +131,25 @@ export function SchoolsCollegesPage() {
 
         {/* Botanical decorations */}
         <img
-          src="/images/botanical/climbing-vine.png"
+          src="/images/botanical/climbing-vine.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-2 -left-2 z-[3] hidden h-[185px] w-[125px] select-none object-contain object-top opacity-80 sm:block"
         />
         <img
-          src="/images/botanical/vertical-leaf-branch.png"
+          src="/images/botanical/vertical-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute bottom-10 -left-4 z-[3] hidden h-[185px] w-[125px] rotate-12 select-none object-contain opacity-90 sm:block"
         />
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-3 left-[44%] z-[4] hidden h-[115px] w-[120px] rotate-45 select-none object-contain opacity-90 lg:block"
         />
         <img
-          src="/images/botanical/monstera-palm-right.png"
+          src="/images/botanical/monstera-palm-right.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute right-0 bottom-8 z-[4] hidden h-[165px] w-[165px] select-none object-contain opacity-95 lg:block"
@@ -203,7 +203,7 @@ export function SchoolsCollegesPage() {
           {/* Mobile / Tablet fallback photograph */}
           <div className="mt-8 overflow-hidden rounded-[22px] border-2 border-[#F8F7EF]/85 shadow-xl lg:hidden">
             <img
-              src="/photos/image3.png"
+              src="/photos/image3.webp"
               alt="Students examining crops with a farm educator in an organic garden"
               className="aspect-[16/10] w-full object-cover"
               style={{ objectPosition: '85% 32%' }}
@@ -267,13 +267,13 @@ export function SchoolsCollegesPage() {
       <div className="relative overflow-x-clip bg-[#F8F7EF]">
         {/* Botanical decorations */}
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-14 -right-4 z-0 hidden h-[145px] w-[145px] -rotate-12 select-none object-contain opacity-90 mix-blend-multiply sm:block"
         />
         <img
-          src="/images/botanical/vertical-leaf-branch.png"
+          src="/images/botanical/vertical-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-[46%] -left-5 z-0 hidden h-[185px] w-[125px] rotate-45 select-none object-contain opacity-90 mix-blend-multiply sm:block"
@@ -503,7 +503,7 @@ export function SchoolsCollegesPage() {
         <div className="relative z-[1] mx-auto max-w-[1040px]">
           {/* Upper-left upward-growing leafy branch behind card */}
           <img
-            src="/images/botanical/vertical-leaf-branch.png"
+            src="/images/botanical/vertical-leaf-branch.webp"
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute -top-6 -left-16 z-0 hidden h-[210px] w-[140px] -rotate-12 select-none object-contain opacity-95 mix-blend-multiply lg:block"
@@ -512,7 +512,7 @@ export function SchoolsCollegesPage() {
           <div className="relative z-[1] rounded-[32px] bg-[#FCFAF5] p-7 shadow-[0_22px_54px_-18px_rgba(16,61,40,0.14)] sm:p-11">
             {/* Upper-right hanging olive-green branch overlapping card corner */}
             <img
-              src="/images/botanical/small-leaf-branch.png"
+              src="/images/botanical/small-leaf-branch.webp"
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute -top-8 -right-8 z-[3] hidden h-[145px] w-[170px] -rotate-12 select-none object-contain opacity-95 mix-blend-multiply sm:block"

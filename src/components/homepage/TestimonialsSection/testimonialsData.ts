@@ -19,7 +19,7 @@ export const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
     testimonial:
       'The farm development support from Kuku Partner helped us set up a productive and sustainable farm with the right planning.',
     rating: 5,
-    image: '/assets/testimonials/testimonial-farmer-ramesh.jpg',
+    image: '/assets/testimonials/testimonial-farmer-ramesh.webp',
     imageAlt: 'Portrait of Ramesh K, farmer from Erode',
     featured: false,
   },
@@ -31,7 +31,7 @@ export const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
     testimonial:
       'Excellent consultancy and hands-on guidance. Their team is knowledgeable, responsive, and truly farmer-friendly.',
     rating: 5,
-    image: '/assets/testimonials/testimonial-landowner-meena.jpg',
+    image: '/assets/testimonials/testimonial-landowner-meena.webp',
     imageAlt: 'Portrait of Meena S, landowner from Coimbatore',
     featured: true,
   },
@@ -43,7 +43,7 @@ export const DEFAULT_TESTIMONIALS: TestimonialItem[] = [
     testimonial:
       'With their crop planning and field setup support, our yield has improved significantly. A reliable and professional team!',
     rating: 5,
-    image: '/assets/testimonials/testimonial-entrepreneur-karthik.jpg',
+    image: '/assets/testimonials/testimonial-entrepreneur-karthik.webp',
     imageAlt: 'Portrait of Karthik R, agri entrepreneur from Madurai',
     featured: false,
   },
