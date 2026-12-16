@@ -22,9 +22,9 @@ interface AgriProductBannerProps {
 }
 
 export function AgriProductBanner({
-  farmLandscape = '/assets/testimonials/testimonial-card-sunrise.jpg',
+  farmLandscape = '/assets/testimonials/testimonial-card-sunrise.webp',
   productComposition = '/assets/agri-banner/product-composition.webp',
-  productFallback = '/assets/experiences/experience-fresh-harvest.jpg',
+  productFallback = '/assets/experiences/experience-fresh-harvest.webp',
 }: AgriProductBannerProps) {
   const bannerRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();

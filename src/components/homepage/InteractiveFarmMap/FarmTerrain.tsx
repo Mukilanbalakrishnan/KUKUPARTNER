@@ -21,7 +21,7 @@ export function FarmTerrain({
   locations,
   selectedLocationId,
   activeCategory,
-  terrainImageUrl = '/assets/farm-map/farm-map-floating-terrain.jpg',
+  terrainImageUrl = '/assets/farm-map/farm-map-floating-terrain.webp',
   onSelectLocation,
 }: FarmTerrainProps) {
   const uid = useId().replace(/:/g, '');

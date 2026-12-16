@@ -88,8 +88,13 @@ export function CinematicHeroCanvas({ scenes, progressRef }: CinematicHeroCanvas
       ctx.restore();
     };
 
+    let isVisible = true;
     const render = (timeMs: number) => {
       if (isDisposed) return;
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
 
       // Damped inertia for silky-smooth frame scrubbing regardless of wheel step size
       const target = progressRef.current;
@@ -164,11 +169,33 @@ export function CinematicHeroCanvas({ scenes, progressRef }: CinematicHeroCanvas
       rafId = requestAnimationFrame(render);
     };
 
-    rafId = requestAnimationFrame(render);
+    const startLoop = () => {
+      if (!isDisposed && isVisible && !document.hidden && rafId === 0) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
+    const handleVisibility = () => {
+      if (!document.hidden && isVisible) startLoop();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    startLoop();
 
     return () => {
       isDisposed = true;
       cancelAnimationFrame(rafId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('resize', resize);
     };
   }, [scenes, progressRef]);
