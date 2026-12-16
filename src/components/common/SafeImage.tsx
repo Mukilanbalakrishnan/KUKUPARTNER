@@ -28,6 +28,7 @@ export function SafeImage({
       width={width}
       height={height}
       loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'auto'}
       onError={() => {
         if (imgSrc !== IMAGES.farmOrchard) {

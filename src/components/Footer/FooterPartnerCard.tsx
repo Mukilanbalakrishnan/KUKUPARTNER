@@ -9,7 +9,7 @@ interface FooterPartnerCardProps {
 
 export function FooterPartnerCard({
   primarySeedling = '/assets/footer/partner-seedling.webp',
-  fallbackSeedling = '/assets/farm-map/farm-nursery-coimbatore.jpg',
+  fallbackSeedling = '/assets/farm-map/farm-nursery-coimbatore.webp',
 }: FooterPartnerCardProps) {
   const uid = useId().replace(/:/g, '');
   const clipId = `footerSeedlingClip-${uid}`;

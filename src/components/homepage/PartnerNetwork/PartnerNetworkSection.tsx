@@ -24,7 +24,7 @@ interface PartnerNetworkSectionProps {
 
 export function PartnerNetworkSection({
   handshakeImage = '/assets/partner-network/agricultural-handshake.webp',
-  handshakeFallback = '/assets/testimonials/testimonial-farmer-ramesh.jpg',
+  handshakeFallback = '/assets/testimonials/testimonial-farmer-ramesh.webp',
 }: PartnerNetworkSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();

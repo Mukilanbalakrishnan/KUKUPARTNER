@@ -2,7 +2,7 @@ export function PartnerDecorativeLeaves() {
   return (
     <>
       <img
-        src="/leaf/Watercolor%20Green%20Leaf%20Branch-3.png"
+        src="/leaf/Watercolor%20Green%20Leaf%20Branch-3.webp"
         alt=""
         aria-hidden="true"
         className="partner-decorative-leaf partner-leaf-upper object-contain"
@@ -11,7 +11,7 @@ export function PartnerDecorativeLeaves() {
       />
 
       <img
-        src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.png"
+        src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
         alt=""
         aria-hidden="true"
         className="partner-decorative-leaf partner-leaf-lower object-contain"

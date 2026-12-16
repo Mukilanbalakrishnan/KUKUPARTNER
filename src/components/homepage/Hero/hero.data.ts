@@ -19,7 +19,7 @@ export const HERO_NAV_LINKS: HeroNavLink[] = [
 ];
 
 export const HERO_MEDIA_DEFAULTS = {
-  desktopBackground: '/assets/testimonials/testimonials-farmland-panorama.jpg',
-  mobileBackground: '/assets/testimonials/testimonial-card-sunrise.jpg',
+  desktopBackground: '/assets/testimonials/testimonials-farmland-panorama.webp',
+  mobileBackground: '/assets/testimonials/testimonial-card-sunrise.webp',
   videoUrl: '/videos/sample-farm.mp4',
 };

@@ -80,7 +80,7 @@ function FeaturedBottomLeftLeaf() {
 export function TestimonialCard({
   item,
   position,
-  activeLandscapeUrl = '/assets/testimonials/testimonial-card-sunrise.jpg',
+  activeLandscapeUrl = '/assets/testimonials/testimonial-card-sunrise.webp',
   onActivate,
 }: TestimonialCardProps) {
   const uid = useId().replace(/:/g, '');

@@ -8,7 +8,7 @@ export function JourneyBackground(_props: JourneyBackgroundProps) {
       {/* Layer 13: Realistic corner leaves from public/leaf */}
       <div className="journey-ref-foliage journey-ref-foliage--top-left" aria-hidden="true">
         <img
-          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"
@@ -18,7 +18,7 @@ export function JourneyBackground(_props: JourneyBackgroundProps) {
 
       <div className="journey-ref-foliage journey-ref-foliage--top-right" aria-hidden="true">
         <img
-          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           className="w-full h-auto block object-contain scale-x-[-1]"
           loading="lazy"
@@ -28,7 +28,7 @@ export function JourneyBackground(_props: JourneyBackgroundProps) {
 
       <div className="journey-ref-foliage journey-ref-foliage--bottom-left" aria-hidden="true">
         <img
-          src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.png"
+          src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"
@@ -38,7 +38,7 @@ export function JourneyBackground(_props: JourneyBackgroundProps) {
 
       <div className="journey-ref-foliage journey-ref-foliage--bottom-right" aria-hidden="true">
         <img
-          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.png"
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"

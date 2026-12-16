@@ -15,7 +15,7 @@ const ONBOARDING_STEPS = [
     title: 'Share Your Farm Profile',
     detail: 'Tell us about your land, ecological practices, and the kinds of visitors you enjoy hosting.',
     icon: FilePenLine,
-    stone: '/images/onboarding-stone-01.png',
+    stone: '/images/onboarding-stone-01.webp',
     desktopShift: '',
     padClass: 'pt-[18%] pb-[20%] pl-[21%] pr-[17%]',
   },
@@ -24,7 +24,7 @@ const ONBOARDING_STEPS = [
     title: 'Field Review & Alignment',
     detail: 'Our onboarding team visits or conducts a structured review of safety, sanitation, and seasonal capacity.',
     icon: Binoculars,
-    stone: '/images/onboarding-stone-02.png',
+    stone: '/images/onboarding-stone-02.webp',
     desktopShift: '',
     padClass: 'pt-[18%] pb-[20%] px-[19%]',
   },
@@ -33,7 +33,7 @@ const ONBOARDING_STEPS = [
     title: 'Coordinated Hosting',
     detail: 'You approve every enquiry manually based on your farm calendar — never forced instant bookings.',
     icon: Handshake,
-    stone: '/images/onboarding-stone-03.png',
+    stone: '/images/onboarding-stone-03.webp',
     desktopShift: '',
     padClass: 'pt-[18%] pb-[20%] pl-[18%] pr-[20%]',
   },
@@ -162,7 +162,7 @@ export function BecomePartnerPage() {
             {/* Right Artwork */}
             <div className="flex items-center justify-center lg:justify-end">
               <img
-                src="/images/partner-hero-artwork.png"
+                src="/images/partner-hero-artwork.webp"
                 alt="Smiling partner farmer inside a lush coffee and pepper agroforestry plantation framed by a watercolor olive brush circle, golden sun, flying birds, Western Ghats mountains, terraced fields, coconut palms, and a farmhouse"
                 className="h-auto w-full max-w-[640px] select-none object-contain"
               />
@@ -180,7 +180,7 @@ export function BecomePartnerPage() {
               {/* Clipped Background + Bottom Landscape */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
                 <img
-                  src="/images/partner/host-landscape-bottom.png"
+                  src="/images/partner/host-landscape-bottom.webp"
                   alt=""
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0 h-[34%] w-full select-none object-cover object-bottom"
@@ -195,7 +195,7 @@ export function BecomePartnerPage() {
 
               {/* Overhanging Top-Right Cacao Branch */}
               <img
-                src="/images/partner/host-cacao-branch.png"
+                src="/images/partner/host-cacao-branch.webp"
                 alt=""
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-3 -top-7 z-20 hidden w-[180px] select-none object-contain sm:block lg:w-[215px]"
@@ -313,13 +313,13 @@ export function BecomePartnerPage() {
               {/* Clipped Background + Palm Silhouettes + Bottom Landscape */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
                 <img
-                  src="/images/partner/eligibility-palm-bg.png"
+                  src="/images/partner/eligibility-palm-bg.webp"
                   alt=""
                   aria-hidden="true"
                   className="absolute -right-6 top-6 w-[210px] select-none object-contain opacity-65 sm:w-[250px]"
                 />
                 <img
-                  src="/images/partner/eligibility-landscape-bottom.png"
+                  src="/images/partner/eligibility-landscape-bottom.webp"
                   alt=""
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0 h-[34%] w-full select-none object-cover object-bottom"
@@ -334,7 +334,7 @@ export function BecomePartnerPage() {
 
               {/* Overhanging Bottom-Right Coffee Branch */}
               <img
-                src="/images/partner/eligibility-coffee-branch.png"
+                src="/images/partner/eligibility-coffee-branch.webp"
                 alt=""
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-2 -right-3 z-20 hidden w-[165px] select-none object-contain sm:block lg:w-[200px]"
@@ -484,7 +484,7 @@ export function BecomePartnerPage() {
           <div className="relative isolate mx-auto w-full max-w-[1440px]">
             {/* Mobile-only top-left botanical corner accent */}
             <img
-              src="/images/botanical/climbing-vine.png"
+              src="/images/botanical/climbing-vine.webp"
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute -top-6 -left-4 z-0 h-[120px] w-[90px] select-none object-contain opacity-85 mix-blend-multiply md:hidden"
@@ -707,7 +707,7 @@ export function BecomePartnerPage() {
             {/* Row 2 (Layer 3): Separate Low-Profile Continuous Forest Log Base */}
             <div className="pointer-events-none relative z-[3] -mt-[18px] hidden w-full select-none md:block lg:-mt-[22px]">
               <img
-                src="/images/onboarding-forest-base-v2.png"
+                src="/images/onboarding-forest-base-v2.webp"
                 alt=""
                 aria-hidden="true"
                 className="block h-[72px] w-full object-cover object-bottom lg:h-[92px]"
@@ -725,7 +725,7 @@ export function BecomePartnerPage() {
               {/* Left Organic Brushstroke Landscape (Desktop) + Balanced Mobile Decorative Header */}
               <div className="relative flex items-center justify-between overflow-hidden bg-gradient-to-r from-[#FCFBF6] via-[#F4F7EC] to-[#E9F0DA] pt-3 pb-1 lg:justify-start lg:bg-none lg:py-3">
                 <img
-                  src="/images/partner-application-landscape.png"
+                  src="/images/partner-application-landscape.webp"
                   alt="Sunlit terraced agricultural fields with coconut palms and misty mountains"
                   className="pointer-events-none relative z-[2] h-[175px] w-auto select-none object-contain object-left sm:h-[210px] lg:h-[96%] lg:w-full lg:max-h-[560px]"
                 />
@@ -734,7 +734,7 @@ export function BecomePartnerPage() {
                   className="pointer-events-none relative z-[1] flex flex-1 flex-col items-end justify-center pr-5 text-right lg:hidden"
                 >
                   <img
-                    src="/images/botanical/small-leaf-branch.png"
+                    src="/images/botanical/small-leaf-branch.webp"
                     alt=""
                     className="mb-1 h-[84px] w-[96px] -rotate-12 object-contain opacity-85 mix-blend-multiply sm:h-[104px] sm:w-[116px]"
                   />

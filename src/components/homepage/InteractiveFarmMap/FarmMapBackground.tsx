@@ -14,7 +14,7 @@ export function FarmMapBackground(_props: FarmMapBackgroundProps) {
       {/* Layer 13: Realistic foreground botanical leaves from public/leaf */}
       <div className="farm-map-ref-foliage farm-map-ref-foliage--top-left" aria-hidden="true">
         <img
-          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"

@@ -51,7 +51,7 @@ export function FoundersBackground({
       {/* Layer 9: Realistic foreground botanical leaves from public/leaf */}
       <div className="founders-ref-foliage founders-ref-foliage--top-left" aria-hidden="true">
         <img
-          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"
@@ -61,7 +61,7 @@ export function FoundersBackground({
 
       <div className="founders-ref-foliage founders-ref-foliage--top-right" aria-hidden="true">
         <img
-          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.png"
+          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"
@@ -71,7 +71,7 @@ export function FoundersBackground({
 
       <div className="founders-ref-foliage founders-ref-foliage--mid-left" aria-hidden="true">
         <img
-          src="/leaf/Watercolor%20Green%20Leaf%20Branch-3.png"
+          src="/leaf/Watercolor%20Green%20Leaf%20Branch-3.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"
@@ -81,7 +81,7 @@ export function FoundersBackground({
 
       <div className="founders-ref-foliage founders-ref-foliage--bottom-right" aria-hidden="true">
         <img
-          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.png"
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"

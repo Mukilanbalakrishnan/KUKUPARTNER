@@ -26,7 +26,7 @@ export function GalleryBackground(_props: GalleryBackgroundProps) {
       {/* Layer 10: Realistic corner foliage from public/leaf */}
       <div className="gallery-ref-foliage gallery-ref-foliage--top-left" aria-hidden="true">
         <img
-          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"
@@ -36,7 +36,7 @@ export function GalleryBackground(_props: GalleryBackgroundProps) {
 
       <div className="gallery-ref-foliage gallery-ref-foliage--top-right" aria-hidden="true">
         <img
-          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           className="w-full h-auto block object-contain scale-x-[-1]"
           loading="lazy"
@@ -46,7 +46,7 @@ export function GalleryBackground(_props: GalleryBackgroundProps) {
 
       <div className="gallery-ref-foliage gallery-ref-foliage--bottom-right" aria-hidden="true">
         <img
-          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.png"
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
           alt=""
           className="w-full h-auto block object-contain"
           loading="lazy"

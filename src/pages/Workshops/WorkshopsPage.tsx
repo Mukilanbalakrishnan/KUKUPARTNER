@@ -46,7 +46,7 @@ const FEATURED_FALLBACKS: FeaturedCardItem[] = [
     capacity: 'Up to 10 Participants',
     price: '₹5,800',
     unit: '/ participant',
-    image: '/images/tamil-nadu-farm-stay.jpg',
+    image: '/images/tamil-nadu-farm-stay.webp',
   },
 ];
 
@@ -116,14 +116,14 @@ const LEARNING_PATHS = [
   {
     id: 'agroforestry-tree-systems',
     label: 'Agroforestry & Tree Systems',
-    image: '/images/hero-sunrise-forest.jpg',
+    image: '/images/hero-sunrise-forest.webp',
     alt: 'Lush green agricultural trees',
     objectPosition: 'center',
   },
   {
     id: 'native-seeds-biodiversity',
     label: 'Native Seeds & Biodiversity',
-    image: '/images/farm-dairy-orchard.jpg',
+    image: '/images/farm-dairy-orchard.webp',
     alt: 'Diverse native farm crops and trees',
     objectPosition: 'center',
   },
@@ -144,14 +144,14 @@ const LEARNING_PATHS = [
   {
     id: 'eco-building-natural-living',
     label: 'Eco-building & Natural Living',
-    image: '/images/tamil-nadu-farm-stay.jpg',
+    image: '/images/tamil-nadu-farm-stay.webp',
     alt: 'Traditional natural stone and terracotta farm cottage',
     objectPosition: 'center',
   },
   {
     id: 'for-schools-groups',
     label: 'For Schools & Groups',
-    image: '/photos/image3.png',
+    image: '/photos/image3.webp',
     alt: 'Students learning together on a farm',
     objectPosition: '82% 35%',
   },
@@ -211,7 +211,7 @@ export function WorkshopsPage() {
       <section className="relative mt-[60px] flex min-h-[520px] flex-col justify-between overflow-hidden bg-[#062D23] text-white">
         {/* Bright lush tropical forest background (scale-105 crops baked-in dark JPEG edge) */}
         <img
-          src="/images/hero-sunrise-forest.jpg"
+          src="/images/hero-sunrise-forest.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 h-full w-full scale-105 object-cover object-center opacity-75"
@@ -223,31 +223,31 @@ export function WorkshopsPage() {
 
         {/* Botanical decorations */}
         <img
-          src="/images/botanical/climbing-vine.png"
+          src="/images/botanical/climbing-vine.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-2 left-0 z-[2] hidden h-[195px] w-[135px] select-none object-contain object-top opacity-85 sm:block"
         />
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-[46%] -left-4 z-[2] hidden h-[110px] w-[100px] rotate-45 select-none object-contain opacity-90 lg:block"
         />
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-[40%] left-[42%] z-[4] hidden h-[110px] w-[96px] -rotate-12 select-none object-contain opacity-95 lg:block"
         />
         <img
-          src="/images/botanical/monstera-palm-right.png"
+          src="/images/botanical/monstera-palm-right.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute right-1 bottom-20 z-[4] hidden h-[165px] w-[165px] select-none object-contain opacity-95 lg:block"
         />
         <img
-          src="/images/botanical/vertical-leaf-branch.png"
+          src="/images/botanical/vertical-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-2 -left-3 z-[6] hidden h-[165px] w-[130px] rotate-12 select-none object-contain sm:block"
@@ -312,7 +312,7 @@ export function WorkshopsPage() {
               </defs>
 
               <image
-                href="/photos/image3.png"
+                href="/photos/image3.webp"
                 x="-510"
                 y="-15"
                 width="1270"
@@ -390,19 +390,19 @@ export function WorkshopsPage() {
       <section className="relative overflow-x-clip bg-[#F8F7EF] px-5 pt-7 pb-9 sm:px-8">
         {/* Botanical decorations */}
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-2 -left-4 z-0 hidden h-[140px] w-[140px] rotate-45 select-none object-contain opacity-90 mix-blend-multiply sm:block"
         />
         <img
-          src="/images/botanical/watercolor-foliage.png"
+          src="/images/botanical/watercolor-foliage.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 z-0 hidden h-[180px] w-[340px] select-none object-contain object-right-top opacity-[0.14] mix-blend-multiply sm:block"
         />
         <img
-          src="/images/botanical/vertical-leaf-branch.png"
+          src="/images/botanical/vertical-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute right-0 bottom-2 z-0 hidden h-[125px] w-[90px] -rotate-12 select-none object-contain opacity-85 mix-blend-multiply lg:block"
@@ -506,7 +506,7 @@ export function WorkshopsPage() {
         </svg>
         {/* Small bottom-right botanical branch */}
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -right-4 -bottom-4 z-0 hidden h-[120px] w-[120px] -rotate-12 select-none object-contain opacity-85 mix-blend-multiply lg:block"
@@ -545,7 +545,7 @@ export function WorkshopsPage() {
               className="pointer-events-none relative flex shrink-0 items-center justify-center self-center lg:hidden"
             >
               <img
-                src="/images/botanical/watercolor-pot-seedlings.jpg"
+                src="/images/botanical/watercolor-pot-seedlings.webp"
                 alt=""
                 className="h-auto w-[112px] select-none object-contain mix-blend-multiply min-[375px]:w-[126px] sm:w-[140px]"
               />
@@ -674,7 +674,7 @@ export function WorkshopsPage() {
       <section className="relative overflow-x-clip bg-[#F8F7EF] px-5 py-7 sm:px-8 lg:py-8">
         {/* Upper-right hanging leafy branch */}
         <img
-          src="/images/botanical/small-leaf-branch.png"
+          src="/images/botanical/small-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -top-3 -right-3 z-0 hidden h-[135px] w-[140px] -rotate-12 select-none object-contain opacity-90 mix-blend-multiply sm:block"
@@ -684,7 +684,7 @@ export function WorkshopsPage() {
           {/* Left Photograph */}
           <div className="relative h-[240px] overflow-hidden rounded-[18px] shadow-[0_14px_32px_-12px_rgba(16,61,40,0.2)]">
             <SafeImage
-              src="/photos/image4.png"
+              src="/photos/image4.webp"
               alt="Outdoor agricultural learning session beneath a wooden pavilion"
               className="h-full w-full object-cover object-left"
             />
@@ -740,7 +740,7 @@ export function WorkshopsPage() {
       <section className="relative overflow-x-clip bg-[#F3F2E6] px-5 pt-10 pb-12 sm:px-8 lg:pt-12 lg:pb-14 page-footer-blend">
         {/* Extreme left botanical branch extending inward */}
         <img
-          src="/images/botanical/vertical-leaf-branch.png"
+          src="/images/botanical/vertical-leaf-branch.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute top-4 -left-5 z-0 hidden h-[210px] w-[140px] rotate-12 select-none object-contain opacity-90 mix-blend-multiply sm:block"
@@ -752,7 +752,7 @@ export function WorkshopsPage() {
             {/* 1. Upper Workshop Photography Card */}
             <div className="relative h-[220px] w-full overflow-hidden rounded-[20px] shadow-[0_12px_28px_-12px_rgba(16,61,40,0.2)] sm:h-[235px]">
               <img
-                src="/photos/image3.png"
+                src="/photos/image3.webp"
                 alt="Indian agricultural mentor guiding learners in hands-on soil and seedling planting"
                 className="h-full w-full object-cover"
                 style={{ objectPosition: '82% 35%' }}
@@ -866,7 +866,7 @@ export function WorkshopsPage() {
           {/* Right Column: Elevated Registration Form Card */}
           <div className="relative rounded-[24px] border border-[#1B241D]/10 bg-[#FCFBF7] p-7 shadow-[0_16px_40px_-14px_rgba(16,61,40,0.16)]">
             <img
-              src="/images/botanical/small-leaf-branch.png"
+              src="/images/botanical/small-leaf-branch.webp"
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute -top-5 -right-5 z-[2] hidden h-[120px] w-[125px] -rotate-12 select-none object-contain opacity-90 mix-blend-multiply sm:block"

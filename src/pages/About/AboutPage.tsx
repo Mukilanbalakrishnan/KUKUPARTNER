@@ -100,7 +100,7 @@ export function AboutPage() {
             {/* Right Artwork */}
             <div className="flex items-center justify-center lg:justify-end">
               <img
-                src="/images/about-hero-landscape.png"
+                src="/images/about-hero-landscape.webp"
                 alt="Golden sunrise over misty Western Ghats mountains, green paddy fields, coconut palms, and a traditional South Indian farmhouse inside a painted brushstroke silhouette"
                 className="h-auto w-full max-w-[660px] select-none object-contain"
               />
@@ -116,7 +116,7 @@ export function AboutPage() {
             {/* Left Collage Artwork */}
             <div className="order-2 flex items-center justify-center lg:order-1 lg:justify-start">
               <img
-                src="/images/about-story-collage.png"
+                src="/images/about-story-collage.webp"
                 alt="Overlapping Polaroid prints showing a farmer explaining coffee plants to a visitor and sunlit terraced agricultural hills with botanical leaf accents"
                 className="h-auto w-full max-w-[580px] select-none object-contain"
               />
@@ -186,7 +186,7 @@ export function AboutPage() {
       {/* Trust & Verification Section */}
       <section className="section--cream relative overflow-hidden py-10 md:py-12">
         <img
-          src="/images/about-principles-landscape.jpg"
+          src="/images/about-principles-landscape.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover object-center opacity-85"
@@ -261,7 +261,7 @@ export function AboutPage() {
       {/* How It Works Section */}
       <section className="relative overflow-hidden py-12 md:py-14">
         <img
-          src="/images/about-journey-landscape.png"
+          src="/images/about-journey-landscape.webp"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-full w-full select-none object-cover object-bottom opacity-95"
@@ -310,7 +310,7 @@ export function AboutPage() {
             aria-hidden="true"
           >
             <img
-              src="/images/botanical/climbing-vine.png"
+              src="/images/botanical/climbing-vine.webp"
               alt=""
               className="h-auto w-full object-contain drop-shadow-sm"
             />
@@ -548,7 +548,7 @@ export function AboutPage() {
         <div className="mx-auto w-[88%] max-w-[1440px]">
           <div className="relative overflow-hidden rounded-[24px] border border-[#EAE5D8] bg-[#FAF8F1] px-6 py-10 text-center shadow-[0_12px_32px_-16px_rgba(24,44,28,0.12)] sm:px-10 sm:py-12">
             <img
-              src="/images/about-cta-landscape.jpg"
+              src="/images/about-cta-landscape.webp"
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-0 !h-full !w-full select-none object-cover object-center"

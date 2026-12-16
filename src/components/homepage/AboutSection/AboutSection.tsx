@@ -117,7 +117,7 @@ export function AboutSection({
 
       {/* Layer 8: Realistic Foreground Botanical Foliage from public/leaf */}
       <img
-        src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.png"
+        src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
         alt=""
         aria-hidden="true"
         className="about-ref-leaf about-ref-leaf--tl object-contain"
@@ -126,7 +126,7 @@ export function AboutSection({
       />
 
       <img
-        src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.png"
+        src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.webp"
         alt=""
         aria-hidden="true"
         className="about-ref-leaf about-ref-leaf--bl object-contain"
@@ -135,7 +135,7 @@ export function AboutSection({
       />
 
       <img
-        src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.png"
+        src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
         alt=""
         aria-hidden="true"
         className="about-ref-leaf about-ref-leaf--br object-contain"

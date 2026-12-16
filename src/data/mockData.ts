@@ -7,16 +7,16 @@ import type {
 } from '../types';
 
 export const IMAGES = {
-  heroLandscape: '/images/hero-sunrise-forest.jpg',
-  farmOrchard: '/images/farm-dairy-orchard.jpg',
-  partnerFarmer: '/images/partner-farmer.jpg',
+  heroLandscape: '/images/hero-sunrise-forest.webp',
+  farmOrchard: '/images/farm-dairy-orchard.webp',
+  partnerFarmer: '/images/partner-farmer.webp',
   // Curated nature & agricultural photography (replaceable sample assets)
   forestMist:
     'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80',
   teaTerraces:
     'https://images.unsplash.com/photo-1582281298055-e25b84a30b0b?auto=format&fit=crop&w=1400&q=80',
-  farmStayCottage: '/images/tamil-nadu-farm-stay.jpg',
-  woodenVeranda: '/images/farm-dairy-orchard.jpg',
+  farmStayCottage: '/images/tamil-nadu-farm-stay.webp',
+  woodenVeranda: '/images/farm-dairy-orchard.webp',
   soilHands:
     'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1400&q=80',
   botanicalGarden:

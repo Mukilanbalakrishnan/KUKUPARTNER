@@ -6,7 +6,7 @@ interface ImpactPortraitProps {
 }
 
 export function ImpactPortrait({
-  portraitUrl = '/assets/testimonials/testimonial-farmer-ramesh.jpg',
+  portraitUrl = '/assets/testimonials/testimonial-farmer-ramesh.webp',
 }: ImpactPortraitProps) {
   return (
     <div className="impact-ref-portrait-stage js-impact-portrait">
