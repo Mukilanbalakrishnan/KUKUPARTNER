@@ -82,7 +82,7 @@ export function SchoolsCollegesPage() {
   return (
     <div>
       {/* Schools & Colleges Hero */}
-      <section className="relative mt-[64px] flex min-h-[500px] flex-col justify-between overflow-x-clip bg-[#052D1E] text-white">
+      <section className="relative flex min-h-[500px] flex-col justify-between overflow-x-clip bg-[#052D1E] text-white">
         {/* Left lush forest backdrop */}
         <img
           src="/images/hero-sunrise-forest.webp"
@@ -156,7 +156,7 @@ export function SchoolsCollegesPage() {
         />
 
         {/* Left Content */}
-        <div className="relative z-[4] mx-auto w-full max-w-[1240px] px-5 pt-9 pb-20 sm:px-8 lg:pt-12 lg:pb-24">
+        <div className="relative z-[4] mx-auto w-full max-w-[1240px] px-5 pt-24 pb-20 sm:px-8 lg:pt-28 lg:pb-24">
           <div className="max-w-[520px]">
             <div className="text-[#F8F7EF]/85 [&_a]:text-[#F8F7EF]/85 [&_a:hover]:text-white [&_span]:text-[#F8F7EF]">
               <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Schools & Colleges' }]} />
@@ -242,21 +242,21 @@ export function SchoolsCollegesPage() {
 
         {/* Asymmetric Warm Ivory Bottom Wave */}
         <div
-          className="pointer-events-none relative z-[2] -mt-8 w-full overflow-hidden leading-none"
+          className="pointer-events-none relative z-[2] -mt-8 -mb-px w-full overflow-hidden leading-none"
           aria-hidden="true"
         >
           <svg
             viewBox="0 0 1440 96"
             preserveAspectRatio="none"
-            className="block h-[62px] w-full sm:h-[82px]"
+            className="block h-[62px] w-full overflow-visible sm:h-[82px]"
           >
             <path
-              d="M0,34 C220,4 460,72 780,52 C1080,34 1280,10 1440,38 L1440,96 L0,96 Z"
+              d="M0,34 C220,4 460,72 780,52 C1080,34 1280,10 1440,38 L1440,100 L0,100 Z"
               fill="#1E4A36"
               fillOpacity="0.85"
             />
             <path
-              d="M0,56 C240,16 500,84 820,66 C1120,48 1300,24 1440,56 L1440,96 L0,96 Z"
+              d="M0,56 C240,16 500,84 820,66 C1120,48 1300,24 1440,56 L1440,100 L0,100 Z"
               fill="#F8F7EF"
             />
           </svg>

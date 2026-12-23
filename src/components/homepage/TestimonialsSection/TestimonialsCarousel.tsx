@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent, type TouchEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
 import { TestimonialCard } from './TestimonialCard';
 import { TestimonialNavigation } from './TestimonialNavigation';
 import { TestimonialPagination } from './TestimonialPagination';
@@ -34,7 +34,16 @@ export function TestimonialsCarousel({
   onChangeIndex,
 }: TestimonialsCarouselProps) {
   const touchStartX = useRef<number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
   const count = testimonials.length;
+
+  useEffect(() => {
+    if (count <= 1 || isPaused) return;
+    const timer = window.setInterval(() => {
+      onChangeIndex((activeIndex + 1) % count);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [activeIndex, count, isPaused, onChangeIndex]);
 
   if (count === 0) return null;
 
@@ -83,6 +92,10 @@ export function TestimonialsCarousel({
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
     >
       <div className="testimonials-ref-stage">
         {testimonials.map((item, idx) => (

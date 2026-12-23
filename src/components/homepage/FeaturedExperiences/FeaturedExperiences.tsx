@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
+import { DiscoveryJourneyOverlay } from './DiscoveryJourneyOverlay';
 import { ExperienceBackground } from './ExperienceBackground';
 import { ExperienceCategoryFilters } from './ExperienceCategoryFilters';
 import { ExperienceGrid } from './ExperienceGrid';
@@ -115,6 +116,8 @@ export function FeaturedExperiences({
           onExploreAll={onExploreAll}
         />
       </div>
+
+      <DiscoveryJourneyOverlay />
     </section>
   );
 }

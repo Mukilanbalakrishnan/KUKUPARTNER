@@ -7,6 +7,7 @@ export interface HeroNavLink {
 export const HERO_NAV_LINKS: HeroNavLink[] = [
   { label: 'Home', to: '/', active: true },
   { label: 'Explore', to: '/experiences' },
+  { label: 'Gallery', to: '/gallery' },
   { label: 'About Us', to: '/about' },
   { label: 'Farm Visit', to: '/farm-visits' },
   { label: 'Farm Stay', to: '/farm-stays' },

@@ -1,4 +1,8 @@
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
+  ArrowRight,
   Binoculars,
   Calendar,
   Compass,
@@ -9,10 +13,54 @@ import {
   Sprout,
   Users,
 } from 'lucide-react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Breadcrumbs } from '../../components/common/Breadcrumbs';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function AboutPage() {
+  const howWorkRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  useGSAP(
+    () => {
+      if (reducedMotion || !howWorkRef.current) return;
+
+      gsap.from('.js-how-card', {
+        opacity: 0,
+        y: 22,
+        duration: 0.65,
+        stagger: 0.14,
+        ease: 'power2.out',
+        immediateRender: false,
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: howWorkRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      const pathEl = howWorkRef.current.querySelector<SVGPathElement>('.js-how-connect-path');
+      if (pathEl) {
+        const len = pathEl.getTotalLength();
+        gsap.set(pathEl, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(pathEl, {
+          strokeDashoffset: 0,
+          duration: 1.1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: howWorkRef.current,
+            start: 'top 78%',
+            once: true,
+          },
+        });
+      }
+    },
+    { scope: howWorkRef, dependencies: [reducedMotion] }
+  );
   return (
     <div style={{ paddingTop: '5.25rem' }}>
       {/* Hero Section */}
@@ -184,19 +232,43 @@ export function AboutPage() {
       </section>
 
       {/* Trust & Verification Section */}
-      <section className="section--cream relative overflow-hidden py-10 md:py-12">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF8EF] via-[#EFF6E1] to-[#E3F0CD] py-12 md:py-16">
+        {/* Top & Bottom Pastel Green SVG Waves */}
+        <svg
+          className="pointer-events-none absolute top-0 left-0 z-0 h-[90px] w-full opacity-75"
+          viewBox="0 0 1440 90"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0,0 L1440,0 L1440,36 C1120,76 760,12 420,54 C210,78 90,52 0,32 Z" fill="#FAF8EF" />
+        </svg>
+        <svg
+          className="pointer-events-none absolute bottom-0 left-0 z-0 h-[84px] w-full opacity-80"
+          viewBox="0 0 1440 84"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0,48 C340,12 720,72 1080,28 C1260,8 1380,24 1440,36 L1440,84 L0,84 Z" fill="#FAF8EF" />
+        </svg>
+
+        {/* Botanical edge clusters */}
         <img
-          src="/images/about-principles-landscape.webp"
+          src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover object-center opacity-85"
-          style={{
-            WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%)',
-            maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%)',
-          }}
+          className="pointer-events-none absolute -bottom-4 -left-6 z-[1] hidden w-28 opacity-75 sm:block"
+          loading="lazy"
+          decoding="async"
         />
+        <img
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute top-6 -right-6 z-[1] hidden w-32 opacity-75 sm:block"
+          loading="lazy"
+          decoding="async"
+        />
+
         <div className="relative z-10 mx-auto w-[88%] max-w-[1440px]">
           <div className="mb-6">
             <div className="mb-2 inline-flex items-center gap-3">
@@ -208,16 +280,24 @@ export function AboutPage() {
                 className="inline-block h-[1.5px] w-9 rounded-full bg-[#C9A652]"
               />
             </div>
-            <h2
-              className="font-serif font-medium text-[#0E3323]"
-              style={{
-                fontSize: 'clamp(1.9rem, 2.6vw, 2.35rem)',
-                lineHeight: 1.12,
-                margin: 0,
-              }}
-            >
-              Our operating principles
-            </h2>
+            <div className="relative inline-flex items-center gap-3">
+              <h2
+                className="font-serif font-medium text-[#0E3323]"
+                style={{
+                  fontSize: 'clamp(1.9rem, 2.6vw, 2.35rem)',
+                  lineHeight: 1.12,
+                  margin: 0,
+                }}
+              >
+                Our operating principles
+              </h2>
+              <img
+                src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none hidden w-11 opacity-85 sm:block"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-7">
@@ -240,7 +320,7 @@ export function AboutPage() {
             ].map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="rounded-[18px] border border-[#E6E2D5] bg-[#FCFBF6]/95 p-6 shadow-[0_10px_28px_-14px_rgba(24,44,28,0.12)] backdrop-blur-[1px] lg:p-7"
+                className="card-surface rounded-[20px] border border-[#75943F]/25 bg-[#FCFBF6]/95 p-6 shadow-[0_12px_30px_-14px_rgba(46,111,64,0.18)] backdrop-blur-[1px] lg:p-7"
               >
                 <Icon
                   size={26}
@@ -259,285 +339,220 @@ export function AboutPage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="relative overflow-hidden py-12 md:py-14">
+      <section
+        ref={howWorkRef}
+        className="about-how-section relative overflow-hidden bg-gradient-to-b from-[#FAF8EF] via-[#F7FAEE] to-[#FAF8F1] py-14 md:py-20"
+      >
+        {/* Top-left hanging vine & bottom-right tropical leaves */}
         <img
-          src="/images/about-journey-landscape.webp"
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-full w-full select-none object-cover object-bottom opacity-95"
+          className="about-how-leaf about-how-leaf--tl"
+          loading="lazy"
+          decoding="async"
         />
-        <div className="relative z-10 mx-auto w-[88%] max-w-[1440px]">
-          <div className="mb-8 text-center md:mb-10">
-            <div className="mb-2 inline-flex items-center justify-center gap-3">
-              <span
-                aria-hidden="true"
-                className="inline-block h-[1.5px] w-8 rounded-full bg-[#C9A652]"
-              />
-              <span className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#183828]">
-                How It Works
-              </span>
-              <span
-                aria-hidden="true"
-                className="inline-block h-[1.5px] w-8 rounded-full bg-[#C9A652]"
-              />
-            </div>
-            <h2
-              className="pl-5 font-serif font-medium text-[#0E3323] md:pl-0"
-              style={{
-                fontSize: 'clamp(1.9rem, 2.7vw, 2.4rem)',
-                lineHeight: 1.12,
-                margin: 0,
-              }}
-            >
-              A simple, transparent journey
-            </h2>
+        <img
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
+          alt=""
+          aria-hidden="true"
+          className="about-how-leaf about-how-leaf--br"
+          loading="lazy"
+          decoding="async"
+        />
 
-            {/* Mobile botanical leaf divider */}
-            <div className="mt-3 flex items-center justify-center gap-3 md:hidden" aria-hidden="true">
-              <span className="h-[1px] w-14 bg-[#8BA86B]/55" />
-              <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
-                <path d="M12 14C12 14 7 9 3 6C7 5 11 7 12 14Z" fill="#6F9A3D" />
-                <path d="M12 14C12 14 16 7 21 4C19 9 15 12 12 14Z" fill="#4E7B2A" />
-                <path d="M12 14C12 9 12 4 13 1" stroke="#3F6722" strokeWidth="1.2" strokeLinecap="round" />
-              </svg>
-              <span className="h-[1px] w-14 bg-[#8BA86B]/55" />
-            </div>
-          </div>
+        {/* Soft green ambient glow & upper-left floating botanical sprig */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-6 left-[4%] z-0 hidden h-56 w-80 rounded-full bg-[radial-gradient(circle,rgba(154,196,92,0.22)_0%,transparent_72%)] blur-2xl lg:block"
+        />
+        <img
+          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+          alt=""
+          aria-hidden="true"
+          className="about-how-leaf about-how-leaf--upper-mid"
+          loading="lazy"
+          decoding="async"
+        />
 
-          {/* Mobile-only top-left corner botanical leaves */}
-          <div
-            className="pointer-events-none absolute -top-2 -left-2 z-0 w-24 opacity-85 md:hidden"
-            aria-hidden="true"
-          >
-            <img
-              src="/images/botanical/climbing-vine.webp"
-              alt=""
-              className="h-auto w-full object-contain drop-shadow-sm"
-            />
-          </div>
+        {/* Detailed agricultural landscape line-art beneath left content */}
+        <svg
+          viewBox="0 0 640 210"
+          fill="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2 left-0 z-[1] hidden w-[46%] max-w-[560px] opacity-45 lg:block"
+        >
+          {/* Distant rolling hills */}
+          <path d="M0 126 Q130 82 275 112 T590 104" stroke="#7EA058" strokeWidth="1.2" />
+          <path d="M0 148 Q160 112 320 136 T640 126" stroke="#6E924B" strokeWidth="1.35" />
+          {/* Crop furrows */}
+          <path d="M0 166 Q175 142 365 162 T640 156" stroke="#7B9D56" strokeWidth="1.1" strokeDasharray="6 4" />
+          <path d="M0 182 Q195 162 390 180 T640 174" stroke="#7B9D56" strokeWidth="1.1" />
+          <path d="M0 198 Q210 180 420 196 T640 190" stroke="#8CAC68" strokeWidth="1" />
+          {/* Farmhouse with pitched roof, chimney, door & windows */}
+          <path d="M132 138 L132 104 L184 82 L236 104 L236 138 Z" fill="#F6F9EE" fillOpacity="0.65" stroke="#537538" strokeWidth="1.5" />
+          <path d="M120 108 L184 78 L248 108" stroke="#4B6C32" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="206" y="78" width="10" height="16" stroke="#537538" strokeWidth="1.3" />
+          <rect x="174" y="114" width="20" height="24" rx="2" stroke="#537538" strokeWidth="1.3" />
+          <rect x="146" y="112" width="16" height="14" rx="1.5" stroke="#537538" strokeWidth="1.2" />
+          <rect x="206" y="112" width="16" height="14" rx="1.5" stroke="#537538" strokeWidth="1.2" />
+          {/* Canopy trees & palm accents */}
+          <circle cx="72" cy="96" r="24" stroke="#628644" strokeWidth="1.4" />
+          <circle cx="54" cy="104" r="14" stroke="#739754" strokeWidth="1.2" />
+          <path d="M72 120 V146" stroke="#537538" strokeWidth="1.7" />
+          <circle cx="294" cy="108" r="18" stroke="#628644" strokeWidth="1.3" />
+          <path d="M294 126 V146" stroke="#537538" strokeWidth="1.5" />
+          <path d="M342 138 Q346 112 352 94" stroke="#537538" strokeWidth="1.4" />
+          <path d="M352 94 Q336 86 326 94 M352 94 Q366 84 376 92 M352 94 Q344 78 354 74" stroke="#628644" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
 
-          <div className="relative mx-auto max-w-[920px] pb-6 md:pb-8">
-            {/* Curved Dotted Connecting Paths with Arrowheads (Desktop) */}
-            <svg
-              viewBox="0 0 920 90"
-              fill="none"
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-1 z-0 hidden h-[82px] w-full select-none md:block"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M214 48C272 16 332 16 392 48"
-                stroke="#6C8547"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeDasharray="2 7"
-                opacity="0.78"
-              />
-              <path
-                d="M384 42L394 49L382 52"
-                stroke="#6C8547"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                opacity="0.78"
-              />
-              <path
-                d="M528 48C588 16 648 16 706 48"
-                stroke="#6C8547"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeDasharray="2 7"
-                opacity="0.78"
-              />
-              <path
-                d="M698 42L708 49L696 52"
-                stroke="#6C8547"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                opacity="0.78"
-              />
-            </svg>
+        {/* Layered green waves at bottom blending seamlessly into next section */}
+        <svg
+          viewBox="0 0 1440 110"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-16 w-full md:h-24"
+        >
+          <path
+            d="M0 54 C240 18, 480 86, 740 48 C1000 10, 1220 72, 1440 36 V110 H0 Z"
+            fill="#DCEBC3"
+            opacity="0.55"
+          />
+          <path
+            d="M0 72 C280 42, 540 96, 840 62 C1100 34, 1290 78, 1440 58 V110 H0 Z"
+            fill="#C7E09E"
+            opacity="0.45"
+          />
+          <path
+            d="M0 88 C340 68, 680 104, 1020 82 C1240 68, 1360 88, 1440 80 V110 H0 Z"
+            fill="#FAF8F1"
+          />
+        </svg>
 
-            {/* Mobile-only organic botanical journey timeline */}
-            <div className="relative z-10 flex flex-col items-center pt-2 pb-16 md:hidden">
-              {[
-                {
-                  badge: '01',
-                  title: 'Explore',
-                  desc: 'Discover farm experiences across regions.',
-                  icon: Binoculars,
-                  cardShape: 'rounded-[36px_44px_38px_48px/38px_36px_46px_40px]',
-                },
-                {
-                  badge: '02',
-                  title: 'Enquire',
-                  desc: 'Share your interest and preferred dates.',
-                  icon: Calendar,
-                  cardShape: 'rounded-[42px_34px_46px_36px/36px_44px_34px_42px]',
-                },
-                {
-                  badge: '03',
-                  title: 'Connect & Visit',
-                  desc: 'Confirm directly with the host and experience farm life.',
-                  icon: Sprout,
-                  cardShape: 'rounded-[38px_46px_34px_44px/44px_38px_42px_36px]',
-                },
-              ].map(({ badge, title, desc, icon: Icon, cardShape }, idx) => (
-                <div key={badge} className="relative w-full max-w-[360px]">
-                  <div className="relative pl-5">
-                    {/* Botanical leaves behind circular icon */}
-                    <svg
-                      className="pointer-events-none absolute -top-5 -left-2 z-0 h-20 w-20"
-                      viewBox="0 0 80 80"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path d="M36 42C22 36 14 22 18 8C29 15 37 28 36 42Z" fill="#77A344" opacity="0.88" />
-                      <path d="M34 45C19 46 6 38 2 24C14 25 27 32 34 45Z" fill="#92BD5C" opacity="0.82" />
-                      <path d="M35 48C23 55 11 54 3 45C15 41 26 42 35 48Z" fill="#648E34" opacity="0.78" />
-                    </svg>
-
-                    {/* Organic cream-to-sage horizontal card */}
-                    <div
-                      className={`relative z-10 flex items-center gap-4 border border-[#DCE6C9]/80 bg-gradient-to-r from-[#FCFDF7] via-[#F7FAEE] to-[#EEF4DF] px-4 py-4 shadow-[0_12px_28px_-14px_rgba(16,61,43,0.18)] ${cardShape}`}
-                    >
-                      {/* Green leaf-shaped step number badge */}
-                      <div
-                        className="absolute -top-3 left-24 z-20 flex h-6 min-w-[46px] items-center justify-center rounded-[14px_2px_14px_2px] bg-gradient-to-r from-[#5D8C32] to-[#79A647] px-2.5 text-[11px] font-bold tracking-wider text-white shadow-sm"
-                        aria-hidden="true"
-                      >
-                        {badge}
-                      </div>
-
-                      {/* Large circular icon container on left */}
-                      <div className="relative z-10 flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-full border-[3px] border-white bg-gradient-to-br from-[#F4F9E6] to-[#DDECC0] shadow-[0_6px_16px_rgba(62,102,38,0.16)] ring-1 ring-[#9DC16B]/55">
-                        <Icon className="h-7 w-7 text-[#2A5A22]" strokeWidth={1.75} />
-                      </div>
-
-                      {/* Step title and description on right */}
-                      <div className="min-w-0 flex-1 text-left">
-                        <h3 className="font-serif text-[20px] leading-tight font-semibold text-[#0E3323]">
-                          {title}
-                        </h3>
-                        <p className="mt-1 text-[13px] leading-snug text-[#46554B]">
-                          {desc}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Curved dashed SVG connector with downward arrow badge & leaf */}
-                  {idx < 2 && (
-                    <div className="relative mx-auto -my-1 h-14 w-full max-w-[260px]" aria-hidden="true">
-                      <svg
-                        className="h-full w-full overflow-visible"
-                        viewBox="0 0 260 56"
-                        fill="none"
-                        preserveAspectRatio="none"
-                      >
-                        {idx === 0 ? (
-                          <path
-                            d="M42 2 C46 34, 198 18, 206 54"
-                            stroke="#6F9440"
-                            strokeWidth="1.75"
-                            strokeDasharray="5 5"
-                            strokeLinecap="round"
-                          />
-                        ) : (
-                          <path
-                            d="M206 2 C198 34, 48 18, 42 54"
-                            stroke="#6F9440"
-                            strokeWidth="1.75"
-                            strokeDasharray="5 5"
-                            strokeLinecap="round"
-                          />
-                        )}
-                      </svg>
-
-                      {/* Small decorative leaf along path */}
-                      <svg
-                        className={`pointer-events-none absolute top-2 h-5 w-6 ${
-                          idx === 0 ? 'left-[28%]' : 'right-[24%] -scale-x-100'
-                        }`}
-                        viewBox="0 0 24 20"
-                        fill="none"
-                      >
-                        <path d="M12 18C10 11 13 4 21 2C20 10 16 15 12 18Z" fill="#77A344" />
-                        <path d="M12 18C7 14 3 10 2 5C7 6 10 10 12 18Z" fill="#95BF60" />
-                      </svg>
-
-                      {/* Circular green downward chevron badge */}
-                      <div className="absolute top-1/2 left-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FAF8F0] bg-[#648E34] text-white shadow-sm">
-                        <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                          <path
-                            d="M2.5 4.5L6 8L9.5 4.5"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {/* Subtle bottom watercolor agricultural landscape for mobile */}
-              <div className="pointer-events-none absolute inset-x-0 -bottom-6 z-0 overflow-hidden opacity-85" aria-hidden="true">
-                <svg className="h-24 w-full" viewBox="0 0 430 96" fill="none" preserveAspectRatio="none">
-                  <path d="M0 54C70 36 140 42 215 58C290 74 360 32 430 48V96H0V54Z" fill="#DCE8C8" opacity="0.65" />
-                  <path d="M0 68C90 52 175 76 260 60C335 46 390 58 430 66V96H0V68Z" fill="#B9D195" opacity="0.7" />
-                  <path d="M0 78C110 66 210 88 310 72C370 62 405 70 430 76V96H0V78Z" fill="#8DB35B" opacity="0.55" />
-                </svg>
+        <div className="relative z-10 mx-auto w-[88%] max-w-[1320px]">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: Intro, Heading, Description & CTA */}
+            <div className="text-center lg:col-span-5 lg:text-left">
+              <div className="mb-2 inline-flex justify-center lg:justify-start">
+                <Sprout size={22} className="text-[#477A45]" aria-hidden="true" />
+              </div>
+              <div className="mb-2.5 flex items-center justify-center gap-3 lg:justify-start">
+                <span aria-hidden="true" className="inline-block h-[1.5px] w-9 rounded-full bg-[#C9A652]" />
+                <span className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#183828]">
+                  Our Approach
+                </span>
+                <span aria-hidden="true" className="inline-block h-[1.5px] w-9 rounded-full bg-[#C9A652]" />
+              </div>
+              <h2
+                className="font-serif font-medium text-[#0E3323]"
+                style={{
+                  fontSize: 'clamp(2.15rem, 3.4vw, 3rem)',
+                  lineHeight: 1.08,
+                  margin: 0,
+                }}
+              >
+                How We <em className="italic text-[#477A45]">Work</em>
+              </h2>
+              <p className="mx-auto mt-3.5 max-w-[430px] text-[0.98rem] leading-[1.6] text-[#3F4E43] lg:mx-0">
+                A simple, transparent process that turns your interest into a meaningful farm experience.
+              </p>
+              <div className="mt-6">
+                <Link
+                  to="/experiences"
+                  className="inline-flex h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-[#1A5328] to-[#10381A] px-7 text-[13.5px] font-semibold !text-white shadow-[0_12px_24px_-10px_rgba(16,56,26,0.55)] transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <span>Explore Our Process</span>
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
               </div>
             </div>
 
-            <div className="relative z-10 hidden grid-cols-1 gap-8 md:grid md:grid-cols-3 md:gap-6">
-              {[
-                {
-                  num: '1. Explore',
-                  desc: 'Discover farm experiences across regions.',
-                  icon: Binoculars,
-                  shape: 'rounded-[56%_44%_48%_52%/46%_56%_44%_54%]',
-                },
-                {
-                  num: '2. Enquire',
-                  desc: 'Share your interest and preferred dates.',
-                  icon: Calendar,
-                  shape: 'rounded-[46%_54%_52%_48%/54%_46%_54%_46%]',
-                },
-                {
-                  num: '3. Connect & Visit',
-                  desc: 'Confirm directly with the host and experience farm life.',
-                  icon: Sprout,
-                  shape: 'rounded-[52%_48%_44%_56%/48%_52%_48%_52%]',
-                },
-              ].map(({ num, desc, icon: Icon, shape }) => (
-                <div key={num} className="flex flex-col items-center px-3 text-center">
+            {/* Right Column: 3 Vertically Stacked Horizontal Cream Cards */}
+            <div className="relative lg:col-span-7">
+              {/* Shared SVG S-curve clipPath for right 35% card images */}
+              <svg width="0" height="0" className="absolute" aria-hidden="true">
+                <defs>
+                  <clipPath id="aboutHowSCurve" clipPathUnits="objectBoundingBox">
+                    <path d="M 0.22 0 C 0.04 0.24, 0.28 0.66, 0.02 1 L 1 1 L 1 0 Z" />
+                  </clipPath>
+                </defs>
+              </svg>
+
+              {/* Single continuous curved green timeline connecting all three icons */}
+              <svg
+                viewBox="0 0 80 380"
+                fill="none"
+                aria-hidden="true"
+                className="pointer-events-none absolute top-10 -left-4 z-0 hidden h-[calc(100%-5rem)] w-20 sm:block"
+              >
+                <path
+                  d="M54 14 Q8 190 54 366"
+                  stroke="#6FA044"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  className="js-how-connect-path"
+                />
+                <circle cx="34" cy="98" r="4" fill="#6FA044" className="about-how-dot" />
+                <circle cx="31" cy="190" r="4.5" fill="#6FA044" className="about-how-dot about-how-dot--2" />
+                <circle cx="34" cy="282" r="4" fill="#6FA044" className="about-how-dot" />
+              </svg>
+
+              <div className="relative z-10 flex flex-col gap-5 sm:pl-8">
+                {[
+                  {
+                    title: '1. Explore',
+                    desc: 'Discover farm experiences and options that match your interests.',
+                    icon: Binoculars,
+                    image: '/assets/farm-map/farm-main-tiruppur.webp',
+                    alt: 'Green agricultural fields at sunrise',
+                  },
+                  {
+                    title: '2. Enquire',
+                    desc: 'Share your interest and preferred dates with us.',
+                    icon: Calendar,
+                    image: '/photos/image3.webp',
+                    alt: 'Planning farm visit schedule and nursery dates',
+                  },
+                  {
+                    title: '3. Connect & Visit',
+                    desc: 'Confirm directly with the host and experience authentic farm life.',
+                    icon: Sprout,
+                    image: '/assets/testimonials/testimonial-farmer-ramesh.webp',
+                    alt: 'Host farmer welcoming visitors on the farm',
+                  },
+                ].map(({ title, desc, icon: Icon, image, alt }) => (
                   <div
-                    className={`mb-4 flex h-[84px] w-[84px] items-center justify-center ${shape}`}
-                    style={{
-                      background:
-                        'radial-gradient(circle at 42% 38%, #E4EFC8 0%, #EFF5DC 70%, rgba(239,245,220,0.45) 100%)',
-                    }}
+                    key={title}
+                    className="js-how-card about-how-card"
                   >
-                    <Icon
-                      size={32}
-                      strokeWidth={1.7}
-                      className="text-[#2D5B24]"
-                      aria-hidden="true"
-                    />
+                    <div className="about-how-icon-wrap" aria-hidden="true">
+                      <span className="about-how-icon">
+                        <Icon size={24} strokeWidth={1.9} />
+                      </span>
+                    </div>
+
+                    <div className="about-how-copy">
+                      <h3 className="about-how-card-title">{title}</h3>
+                      <p className="about-how-card-desc">{desc}</p>
+                      <Leaf
+                        size={42}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-[39%] bottom-2 text-[#7BA848]/15"
+                      />
+                    </div>
+
+                    <div className="about-how-media">
+                      <img
+                        src={image}
+                        alt={alt}
+                        className="about-how-media-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
                   </div>
-                  <h3 className="mb-1.5 font-serif text-[1.25rem] font-semibold leading-[1.2] text-[#0E3323]">
-                    {num}
-                  </h3>
-                  <p className="m-0 max-w-[220px] text-[0.92rem] leading-[1.48] text-[#3F4E43]">
-                    {desc}
-                  </p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -1,7 +1,13 @@
 .agri-banner-wrapper {
+  position: relative;
   width: 100%;
   padding: clamp(12px, 1.4vw, 22px) clamp(16px, 2.3vw, 40px);
   background: #FFFFFF;
+}
+
+.agri-mobile-gap,
+.agri-mobile-outer-leaf {
+  display: none;
 }
 
 .agri-product-banner {
@@ -475,109 +481,303 @@
 
 @media (max-width: 767px) {
   .agri-banner-wrapper {
-    padding: 10px 12px !important;
+    padding: 0 18px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .agri-mobile-gap {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    height: 16px !important;
+    padding: 0 10% !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    position: relative !important;
+    z-index: 6 !important;
+  }
+
+  .agri-mobile-outer-leaf {
+    display: block !important;
+    position: relative !important;
+    pointer-events: none !important;
+    flex-shrink: 0 !important;
+    animation: agriMobileLeafSway 3s ease-in-out infinite alternate !important;
+  }
+
+  .agri-mobile-outer-leaf--t1 {
+    width: 13px !important;
+    height: 13px !important;
+    --base-rot: -18deg;
+    transform-origin: center !important;
+    animation-delay: -0.2s !important;
+  }
+
+  .agri-mobile-outer-leaf--t2 {
+    width: 15px !important;
+    height: 13px !important;
+    --base-rot: 8deg;
+    transform-origin: center !important;
+    animation-delay: -0.9s !important;
+  }
+
+  .agri-mobile-outer-leaf--t3 {
+    width: 14px !important;
+    height: 13px !important;
+    --base-rot: 24deg;
+    transform-origin: center !important;
+    animation-delay: -1.6s !important;
+  }
+
+  .agri-mobile-outer-leaf--b1 {
+    width: 14px !important;
+    height: 13px !important;
+    --base-rot: -28deg;
+    transform-origin: center !important;
+    animation-delay: -0.6s !important;
+  }
+
+  .agri-mobile-outer-leaf--b2 {
+    width: 12px !important;
+    height: 12px !important;
+    --base-rot: 16deg;
+    transform-origin: center !important;
+    animation-delay: -1.3s !important;
+  }
+
+  .agri-mobile-outer-leaf--b3 {
+    width: 15px !important;
+    height: 13px !important;
+    --base-rot: -12deg;
+    transform-origin: center !important;
+    animation-delay: -2.1s !important;
   }
 
   .agri-product-banner {
+    width: 100% !important;
+    margin: 0 auto !important;
+    aspect-ratio: 3.15 / 1 !important;
+    min-height: 136px !important;
+    max-height: none !important;
     display: grid !important;
-    grid-template-columns: 1.18fr 0.82fr !important;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.62fr) minmax(0, 1.06fr) !important;
     align-items: center !important;
-    gap: 10px !important;
-    min-height: 0 !important;
-    padding: 16px 14px 14px !important;
-    border-radius: 18px !important;
+    gap: 6px !important;
+    padding: 10px 12px !important;
+    border-radius: 16px !important;
+    border: 2px solid #ffffff !important;
+    background:
+      linear-gradient(
+        95deg,
+        rgba(10, 42, 16, 0.94) 0%,
+        rgba(14, 52, 22, 0.82) 38%,
+        rgba(20, 68, 28, 0.34) 68%,
+        rgba(14, 48, 22, 0.48) 100%
+      ),
+      url('/assets/testimonials/testimonial-card-sunrise.webp') center / cover no-repeat !important;
+    box-shadow: 0 10px 22px rgba(14, 46, 22, 0.2) !important;
     overflow: hidden !important;
+    transform: scale(1.1) !important;
+    transform-origin: center !important;
+  }
+
+  .agri-background-waves,
+  .agri-heading-underline,
+  .agri-how-button,
+  .agri-landscape-leaf {
+    display: none !important;
   }
 
   .agri-banner-content {
     position: relative !important;
-    z-index: 3 !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
     min-width: 0 !important;
+    z-index: 4 !important;
     padding: 0 !important;
-    max-width: 100% !important;
   }
 
   .agri-season-badge {
-    font-size: 9.5px !important;
-    padding: 3px 9px !important;
-    margin-bottom: 6px !important;
-    gap: 4px !important;
+    font-size: 6.5px !important;
+    padding: 2px 6px !important;
+    margin-bottom: 3px !important;
+    gap: 3px !important;
+    background: #ffe44d !important;
+    border-color: #ffe44d !important;
+    color: #163818 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .agri-season-badge svg {
+    width: 8px !important;
+    height: 8px !important;
   }
 
   .agri-banner-heading {
-    font-size: clamp(18px, 5vw, 22px) !important;
-    line-height: 1.08 !important;
-    margin-bottom: 6px !important;
+    margin: 0 !important;
+    font-size: clamp(9.5px, 2.6vw, 12.5px) !important;
+    font-style: normal !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .heading-premium,
+  .heading-products {
+    display: inline !important;
+    color: #ffffff !important;
+  }
+
+  .heading-premium::after {
+    content: ' ';
+  }
+
+  .heading-yield {
+    display: block !important;
+    color: #ffffff !important;
+  }
+
+  .heading-yield strong {
+    color: #a7f432 !important;
   }
 
   .agri-banner-description {
-    font-size: 11px !important;
-    line-height: 1.38 !important;
-    margin-bottom: 10px !important;
+    margin-top: 3px !important;
+    font-size: 6.8px !important;
+    line-height: 1.24 !important;
+    color: rgba(255, 255, 255, 0.88) !important;
     display: -webkit-box !important;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden !important;
   }
 
   .agri-banner-actions {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    gap: 6px !important;
+    margin-top: 4px !important;
+    gap: 4px !important;
   }
 
   .agri-shop-button {
-    font-size: 11px !important;
-    padding: 7px 12px !important;
-    gap: 5px !important;
+    font-size: 7px !important;
+    padding: 3.5px 8.5px !important;
+    gap: 3.5px !important;
     min-height: 0 !important;
+    background: linear-gradient(180deg, #ffe85c 0%, #f5c523 100%) !important;
+    color: #143616 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22) !important;
     white-space: nowrap !important;
   }
 
-  .agri-how-button {
-    font-size: 11px !important;
-    padding: 5px 8px !important;
-    gap: 4px !important;
-    min-height: 0 !important;
-    white-space: nowrap !important;
+  .agri-shop-button svg {
+    width: 9px !important;
+    height: 9px !important;
   }
 
-  .agri-product-composition {
-    position: relative !important;
+  .agri-visual-stage {
+    position: static !important;
     inset: auto !important;
     width: 100% !important;
-    max-width: clamp(126px, 34vw, 156px) !important;
-    justify-self: end !important;
-    transform: none !important;
-    z-index: 2 !important;
-  }
-
-  .agri-benefit-cards {
-    grid-column: 1 / -1 !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 8px !important;
-    margin-top: 6px !important;
-    position: relative !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
     z-index: 3 !important;
   }
 
+  .agri-product-composition,
+  .agri-product-fallback {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    bottom: -4px !important;
+    width: 100% !important;
+    max-width: 104px !important;
+    transform: none !important;
+  }
+
+  .agri-benefits {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    padding: 5px 2px !important;
+    border-radius: 10px !important;
+    background: rgba(14, 48, 22, 0.68) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(185, 233, 43, 0.45) !important;
+    z-index: 4 !important;
+  }
+
   .agri-benefit-card {
-    padding: 10px 6px !important;
-    border-radius: 12px !important;
-    font-size: 10.5px !important;
-    line-height: 1.25 !important;
-    white-space: normal !important;
-    text-align: center !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    padding: 2px 2px !important;
+    border: 0 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     min-height: 0 !important;
+    text-align: center !important;
+  }
+
+  .agri-benefit-card:last-child {
+    border-right: 0 !important;
+  }
+
+  .agri-benefit-icon {
+    width: 12px !important;
+    height: 12px !important;
+    color: #dff7b4 !important;
+  }
+
+  .agri-benefit-text {
+    font-size: 6px !important;
+    line-height: 1.15 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+  }
+
+  .agri-large-leaf,
+  .agri-floating-leaf {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+@keyframes agriMobileLeafSway {
+  0% {
+    transform: rotate(calc(var(--base-rot, 0deg) - 5deg));
+  }
+  100% {
+    transform: rotate(calc(var(--base-rot, 0deg) + 5deg));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .agri-shop-button,
   .agri-shop-arrow,
   .agri-how-button {
     transition: none;
+  }
+
+  .agri-large-leaf,
+  .agri-floating-leaf,
+  .agri-mobile-outer-leaf {
+    animation: none !important;
   }
 }
