@@ -14,12 +14,13 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ExperienceCard } from '../../components/cards/ExperienceCard';
 import { BotanicalFoliage } from '../../components/common/BotanicalFoliage';
 import { Button } from '../../components/common/Button';
 import { ModernSelect } from '../../components/common/ModernSelect';
+import { useFoliageSway } from '../../hooks/useFoliageSway';
 import { getExperiences } from '../../services/api';
 import type { AudienceType, Experience, ExperienceCategory, FilterState } from '../../types';
 import './ExploreExperiencesPage.css';
@@ -175,8 +176,11 @@ export function ExploreExperiencesPage() {
     }
   };
 
+  const pageRef = useRef<HTMLDivElement>(null);
+  useFoliageSway(pageRef, '[class*="explore-hero-foliage-"]');
+
   return (
-    <div className="explore-page">
+    <div ref={pageRef} className="explore-page relative overflow-x-clip">
       {/* 1. Full-Bleed Hero Section */}
       <section className="explore-hero">
         <img
@@ -290,6 +294,22 @@ export function ExploreExperiencesPage() {
 
       {/* 2. Floating Filter Panel */}
       <section className="explore-filter-section" aria-label="Search and filters">
+        <img
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
+          alt=""
+          className="explore-side-foliage explore-side-foliage--filter-left"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <img
+          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+          alt=""
+          className="explore-side-foliage explore-side-foliage--filter-right"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
         <div className="explore-filter-foliage-left" aria-hidden="true">
           <BotanicalFoliage variant="corner-sprig" />
         </div>
@@ -417,12 +437,47 @@ export function ExploreExperiencesPage() {
 
       {/* 3. Six Experience Cards Grid */}
       <section id="experiences-catalog" className="explore-catalog-section">
+        <div className="explore-ambient-glow explore-ambient-glow--left" aria-hidden="true" />
+        <div className="explore-ambient-glow explore-ambient-glow--right" aria-hidden="true" />
         <div className="explore-grid-foliage-left" aria-hidden="true">
           <BotanicalFoliage variant="corner-sprig" />
         </div>
         <div className="explore-grid-foliage-right" aria-hidden="true">
           <BotanicalFoliage variant="corner-sprig" />
         </div>
+        {/* Side & bottom margin botanical foliage */}
+        <img
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
+          alt=""
+          className="explore-side-foliage explore-side-foliage--mid-left"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <img
+          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+          alt=""
+          className="explore-side-foliage explore-side-foliage--mid-right"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <img
+          src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.webp"
+          alt=""
+          className="explore-side-foliage explore-side-foliage--bot-left"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <img
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
+          alt=""
+          className="explore-side-foliage explore-side-foliage--bot-right"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
         <div className="container">
           <div className="explore-results-bar">
             <span className="tabular-nums" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
@@ -618,6 +673,22 @@ export function ExploreExperiencesPage() {
       {/* 5. Testimonials Section */}
       <section className="explore-testimonials-section">
         <img
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
+          alt=""
+          className="explore-side-foliage explore-side-foliage--testi-left"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <img
+          src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
+          alt=""
+          className="explore-side-foliage explore-side-foliage--testi-right"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+        <img
           src="/images/explore-hero-farm.webp"
           alt=""
           aria-hidden="true"
@@ -746,6 +817,24 @@ export function ExploreExperiencesPage() {
           </div>
         </div>
       </section>
+
+      {/* Bottom-left & bottom-right decorative leaves */}
+      <img
+        src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.webp"
+        alt=""
+        aria-hidden="true"
+        className="explore-bottom-leaf-left pointer-events-none absolute bottom-2 left-0 z-[2] hidden w-28 opacity-80 sm:block"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
+        alt=""
+        aria-hidden="true"
+        className="explore-bottom-leaf-right pointer-events-none absolute bottom-2 right-0 z-[2] hidden w-28 opacity-80 sm:block"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   );
 }

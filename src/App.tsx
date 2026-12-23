@@ -1,12 +1,23 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { lazy, Suspense } from 'react';
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ScrollToTop } from './components/common/ScrollToTop';
+import { SeedToLifePreloader } from './components/common/SeedToLifePreloader';
 import { MainLayout } from './components/layout/MainLayout';
 import { HomePage } from './pages/Home/HomePage';
 
 const ExploreExperiencesPage = lazy(() =>
   import('./pages/Experiences/ExploreExperiencesPage').then((m) => ({
     default: m.ExploreExperiencesPage,
+  }))
+);
+const GalleryPage = lazy(() =>
+  import('./pages/Gallery/GalleryPage').then((m) => ({
+    default: m.GalleryPage,
   }))
 );
 const FarmVisitsPage = lazy(() =>
@@ -100,12 +111,14 @@ function RouteFallback() {
 export function App() {
   return (
     <BrowserRouter>
+      <SeedToLifePreloader />
       <ScrollToTop />
       <MainLayout>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/experiences" element={<ExploreExperiencesPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/farm-visits" element={<FarmVisitsPage />} />
             <Route path="/farm-stays" element={<FarmStaysPage />} />
             <Route path="/workshops" element={<WorkshopsPage />} />

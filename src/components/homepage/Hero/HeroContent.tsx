@@ -30,16 +30,19 @@ export function HeroContent({ onExploreProducts, onWatchVideo }: HeroContentProp
         aria-hidden="true"
       >
         <path
+          className="js-hero-underline-stem"
           d="M 4 58 C 135 46, 255 48, 365 53 C 480 60, 550 66, 590 31"
           stroke="#C4F500"
           strokeWidth="4.5"
           strokeLinecap="round"
         />
         <path
+          className="js-hero-underline-leaf"
           d="M 586 34 C 565 15, 575 5, 590 0 C 604 13, 602 25, 586 34 Z"
           fill="#B7F000"
         />
         <path
+          className="js-hero-underline-leaf"
           d="M 590 35 C 607 5, 629 3, 648 0 C 638 25, 620 39, 590 35 Z"
           fill="#C4F500"
         />
@@ -52,7 +55,7 @@ export function HeroContent({ onExploreProducts, onWatchVideo }: HeroContentProp
       </svg>
 
       <p className="hero-description js-hero-fade">
-        Quality agri products, expert consultation and end-to-end farm management for higher yield and better profits.
+        Quality agri services, expert consultation and end-to-end farm management for higher yield and better profits.
       </p>
 
       <div className="hero-actions js-hero-fade">
@@ -62,7 +65,7 @@ export function HeroContent({ onExploreProducts, onWatchVideo }: HeroContentProp
           className="hero-primary-cta"
         >
           <Sprout size={17} strokeWidth={2} aria-hidden="true" />
-          <span>Explore Our Products</span>
+          <span>Explore Our Services</span>
           <ArrowRight size={16} strokeWidth={2.2} className="hero-cta-arrow" aria-hidden="true" />
         </button>
 

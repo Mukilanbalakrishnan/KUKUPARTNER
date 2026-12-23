@@ -37,11 +37,12 @@
 /* Organic Upper Boundary */
 .footer-top-wave {
   position: absolute;
-  top: -1px;
+  top: -2px;
   left: 0;
   width: 100%;
   height: 14%;
   z-index: 2;
+  overflow: visible;
   pointer-events: none;
 }
 
@@ -740,5 +741,57 @@
   .footer-partner-button,
   .footer-newsletter-input-wrapper button {
     transition: none;
+  }
+}
+
+
+/* Seamless bottom-edge blend into dark-green footer wave */
+.footer-landscape-blend {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 38%,
+    rgba(12, 42, 20, 0.58) 74%,
+    #0c2a14 100%
+  );
+  pointer-events: none;
+}
+
+/* Realistic swaying tropical foliage at landscape edges */
+.footer-landscape-foliage {
+  position: absolute;
+  bottom: 0;
+  width: clamp(90px, 11vw, 175px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.92;
+  transform-origin: bottom center;
+  animation: footerFoliageSway 5.5s ease-in-out infinite alternate;
+}
+
+.footer-landscape-foliage--left {
+  left: -12px;
+  animation-delay: -1.2s;
+}
+
+.footer-landscape-foliage--right {
+  right: -12px;
+  animation-duration: 6.2s;
+  animation-delay: -2.8s;
+}
+
+@keyframes footerFoliageSway {
+  0% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  100% {
+    transform: rotate(3.5deg) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-landscape-foliage {
+    animation: none;
   }
 }

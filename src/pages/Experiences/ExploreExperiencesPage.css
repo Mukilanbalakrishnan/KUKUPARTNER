@@ -1311,3 +1311,204 @@
     padding-left: 0.35rem;
   }
 }
+
+@keyframes exploreLeafSwayA {
+  0% {
+    transform: rotate(-4deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate(5deg) translate3d(3px, -2px, 0);
+  }
+}
+
+@keyframes exploreLeafSwayB {
+  0% {
+    transform: rotate(4deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate(-5deg) translate3d(-3px, -2px, 0);
+  }
+}
+
+.explore-hero-foliage-left-crisp,
+.explore-hero-foliage-curve-top {
+  transform-origin: 0% 0%;
+  animation: exploreLeafSwayA 4.6s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.explore-hero-foliage-curve-mid,
+.explore-hero-foliage-curve-bottom {
+  transform-origin: 0% 100%;
+  animation: exploreLeafSwayB 5.4s ease-in-out 0.4s infinite alternate;
+  will-change: transform;
+}
+
+.explore-hero-foliage-right {
+  transform-origin: 100% 100%;
+  animation: exploreLeafSwayB 5.0s ease-in-out 0.2s infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-hero-foliage-left-crisp,
+  .explore-hero-foliage-curve-top,
+  .explore-hero-foliage-curve-mid,
+  .explore-hero-foliage-curve-bottom,
+  .explore-hero-foliage-right {
+    animation: none;
+  }
+}
+
+.explore-bottom-leaf-left {
+  transform-origin: 0% 100%;
+  animation: exploreLeafSwayA 3.8s ease-in-out 0.2s infinite alternate;
+}
+
+.explore-bottom-leaf-right {
+  transform-origin: 100% 100%;
+  animation: exploreLeafSwayB 4.4s ease-in-out 0.5s infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-bottom-leaf-left,
+  .explore-bottom-leaf-right {
+    animation: none;
+  }
+}
+
+/* Decorative botanical foliage in empty left/right margins of Explore catalog */
+.explore-side-foliage {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  filter: drop-shadow(0 6px 14px rgba(24, 52, 28, 0.1));
+  will-change: transform;
+  animation: exploreSideSway 5.5s ease-in-out infinite alternate;
+}
+
+.explore-side-foliage--mid-left {
+  top: 38%;
+  left: -18px;
+  width: clamp(95px, 9vw, 150px);
+  transform-origin: top left;
+  animation-delay: -1.1s;
+}
+
+.explore-side-foliage--mid-right {
+  top: 44%;
+  right: -18px;
+  width: clamp(95px, 9vw, 150px);
+  transform-origin: top right;
+  animation-duration: 6.2s;
+  animation-delay: -2.4s;
+}
+
+.explore-side-foliage--bot-left {
+  bottom: 16px;
+  left: -14px;
+  width: clamp(110px, 11vw, 175px);
+  transform-origin: bottom left;
+  animation-duration: 5.8s;
+  animation-delay: -0.7s;
+}
+
+.explore-side-foliage--bot-right {
+  bottom: 16px;
+  right: -14px;
+  width: clamp(110px, 11vw, 175px);
+  transform-origin: bottom right;
+  animation-duration: 6.4s;
+  animation-delay: -1.9s;
+}
+
+@keyframes exploreSideSway {
+  0% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  100% {
+    transform: rotate(3.5deg) translateY(-3px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .explore-side-foliage {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-side-foliage {
+    animation: none;
+  }
+}
+
+/* Additional distributed botanical decorations & ambient glows on Explore page */
+.explore-filter-section,
+.explore-benefits-section,
+.explore-testimonials-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.explore-ambient-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(154, 196, 92, 0.16) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.explore-ambient-glow--left {
+  top: 14%;
+  left: -120px;
+}
+
+.explore-ambient-glow--right {
+  bottom: 18%;
+  right: -120px;
+}
+
+.explore-side-foliage--filter-left {
+  top: -8px;
+  left: -16px;
+  width: clamp(85px, 8vw, 130px);
+  transform-origin: top left;
+  animation-duration: 5.1s;
+}
+
+.explore-side-foliage--filter-right {
+  top: -8px;
+  right: -16px;
+  width: clamp(85px, 8vw, 130px);
+  transform-origin: top right;
+  animation-duration: 5.9s;
+  animation-delay: -1.5s;
+}
+
+.explore-side-foliage--testi-left {
+  top: -10px;
+  left: -16px;
+  width: clamp(95px, 9.5vw, 155px);
+  transform-origin: top left;
+  animation-duration: 5.4s;
+  animation-delay: -0.8s;
+}
+
+.explore-side-foliage--testi-right {
+  bottom: -10px;
+  right: -16px;
+  width: clamp(110px, 11vw, 180px);
+  transform-origin: bottom right;
+  animation-duration: 6.1s;
+  animation-delay: -2.1s;
+}
+
+@media (max-width: 1023px) {
+  .explore-ambient-glow {
+    display: none;
+  }
+}

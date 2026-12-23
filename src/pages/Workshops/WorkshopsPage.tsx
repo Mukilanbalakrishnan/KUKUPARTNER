@@ -208,7 +208,7 @@ export function WorkshopsPage() {
   return (
     <div>
       {/* Workshops & Learning Hero */}
-      <section className="relative mt-[60px] flex min-h-[520px] flex-col justify-between overflow-hidden bg-[#062D23] text-white">
+      <section className="relative mt-0 sm:mt-[60px] flex min-h-[520px] flex-col justify-between overflow-hidden bg-[#062D23] text-white">
         {/* Bright lush tropical forest background (scale-105 crops baked-in dark JPEG edge) */}
         <img
           src="/images/hero-sunrise-forest.webp"
@@ -254,7 +254,7 @@ export function WorkshopsPage() {
         />
 
         {/* Main 2-column content */}
-        <div className="relative z-[3] mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-[0.42fr_0.58fr] lg:pt-8 lg:pb-24">
+        <div className="relative z-[3] mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pt-24 pb-20 sm:px-8 sm:pt-10 lg:grid-cols-[0.42fr_0.58fr] lg:pt-8 lg:pb-24">
           {/* Left Content */}
           <div className="max-w-[490px]">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-3.5 py-1.5 text-xs font-medium text-[#F8F7F0] backdrop-blur-md">
@@ -362,32 +362,32 @@ export function WorkshopsPage() {
         </div>
 
         {/* Prominent layered asymmetric organic bottom waves */}
-        <div className="pointer-events-none relative z-[2] -mt-6 w-full overflow-hidden leading-none" aria-hidden="true">
+        <div className="pointer-events-none relative z-[2] -mt-6 -mb-px w-full overflow-hidden leading-none" aria-hidden="true">
           <svg
             viewBox="0 0 1440 130"
             preserveAspectRatio="none"
-            className="block h-[90px] w-full sm:h-[115px]"
+            className="block h-[90px] w-full overflow-visible sm:h-[115px]"
           >
             <path
-              d="M0,48 C220,0 440,104 760,72 C1040,42 1240,0 1440,38 L1440,130 L0,130 Z"
+              d="M0,48 C220,0 440,104 760,72 C1040,42 1240,0 1440,38 L1440,134 L0,134 Z"
               fill="#1E4A36"
               fillOpacity="0.9"
             />
             <path
-              d="M0,70 C250,18 520,118 820,86 C1080,58 1280,18 1440,60 L1440,130 L0,130 Z"
+              d="M0,70 C250,18 520,118 820,86 C1080,58 1280,18 1440,60 L1440,134 L0,134 Z"
               fill="#DCE8C9"
               fillOpacity="0.28"
             />
             <path
-              d="M0,38 C200,8 380,116 740,106 C1060,96 1250,24 1440,74 L1440,130 L0,130 Z"
-              fill="#F8F7F0"
+              d="M0,38 C200,8 380,116 740,106 C1060,96 1250,24 1440,74 L1440,134 L0,134 Z"
+              fill="#F8F7EF"
             />
           </svg>
         </div>
       </section>
 
       {/* Explore Learning Paths */}
-      <section className="relative overflow-x-clip bg-[#F8F7EF] px-5 pt-7 pb-9 sm:px-8">
+      <section className="relative overflow-x-clip bg-[#F8F7EF] px-5 pt-2 pb-9 sm:px-8 sm:pt-7">
         {/* Botanical decorations */}
         <img
           src="/images/botanical/small-leaf-branch.webp"
@@ -774,92 +774,75 @@ export function WorkshopsPage() {
               </div>
             </div>
 
-            <div>
-              <div className="mb-1.5 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#103D28] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#3A7D3B]" aria-hidden="true" />
-                <span>JOIN A WORKSHOP</span>
+            <div className="flex flex-col justify-between gap-5">
+              <div>
+                <div className="mb-1.5 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#103D28] uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3A7D3B]" aria-hidden="true" />
+                  <span>JOIN A WORKSHOP</span>
+                </div>
+                <h2 className="font-serif text-[32px] leading-[1.12] font-medium tracking-tight text-[#102B20] sm:text-[38px]">
+                  A Simple &amp; Guided Process
+                </h2>
               </div>
-              <h2 className="font-serif text-[32px] leading-[1.12] font-medium tracking-tight text-[#103D28] sm:text-[38px]">
-                A Simple &amp; Guided Process
-              </h2>
 
-              <div className="mt-8 flex flex-col items-stretch gap-5 sm:flex-row sm:items-center sm:gap-2">
-                {JOIN_PROCESS_STEPS.map((step, idx) => (
-                  <div key={step.num} className="contents">
-                    <div className="relative flex flex-1 flex-col items-center rounded-[16px] border border-[#1B241D]/10 bg-[#FAF9F4] px-4 pt-8 pb-5 text-center shadow-[0_8px_22px_-12px_rgba(16,61,40,0.12)]">
-                      <span className="absolute -top-5 left-1/2 inline-flex h-[40px] w-[40px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#FAF9F4] bg-[#DDF2B5] text-xs font-bold text-[#103D28] shadow-sm">
+              {/* Interactive Farm-Inspired Journey Timeline */}
+              <div className="relative">
+                {/* Curved green pathway connecting all three steps */}
+                <svg
+                  className="pointer-events-none absolute top-7 left-0 hidden h-12 w-full sm:block"
+                  viewBox="0 0 600 48"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M60 24 Q180 6 300 24 T540 24"
+                    stroke="#75943F"
+                    strokeWidth="2.5"
+                    strokeDasharray="6 6"
+                    opacity="0.55"
+                  />
+                </svg>
+
+                <div className="relative z-[1] grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-3.5">
+                  {JOIN_PROCESS_STEPS.map((step) => (
+                    <div
+                      key={step.num}
+                      className="card-surface group relative flex flex-col items-center rounded-[24px_14px_24px_14px] border border-[#75943F]/25 bg-gradient-to-b from-[#FAF9F4] to-[#EFF5E4] px-3.5 pt-8 pb-5 text-center shadow-[0_10px_24px_-12px_rgba(16,61,40,0.14)]"
+                    >
+                      <span className="absolute -top-4 left-1/2 inline-flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-[50%_18%_50%_18%] border-2 border-[#FAF9F4] bg-gradient-to-br from-[#2E6F40] to-[#183F2D] text-xs font-bold text-[#E4F3B8] shadow-md transition-transform duration-300 group-hover:scale-110">
                         {step.num}
                       </span>
-                      <h3 className="text-[13.5px] font-bold text-[#1B241D]">
+                      <h3 className="text-[13.5px] font-bold text-[#102B20]">
                         {step.title}
                       </h3>
-                      <p className="mt-1.5 text-[11.5px] leading-snug text-[#525e54]">
+                      <p className="mt-1.5 text-[11.5px] leading-snug text-[#3E4C42]">
                         {step.desc}
                       </p>
                     </div>
-
-                    {idx < JOIN_PROCESS_STEPS.length - 1 && (
-                      <ArrowRight
-                        size={18}
-                        className="mx-auto shrink-0 rotate-90 text-[#4F7C3E] sm:mx-0 sm:rotate-0"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {/* 2. Lower Illustrated Farm Landscape blending into cream */}
-            <div className="pointer-events-none relative w-full overflow-hidden select-none" aria-hidden="true">
-              <svg
-                viewBox="0 0 620 155"
-                className="block h-[130px] w-full sm:h-[150px]"
-                preserveAspectRatio="xMidYMax slice"
+              {/* Integrated Layered Farm Landscape */}
+              <div
+                className="pointer-events-none relative h-[155px] w-full overflow-hidden rounded-[22px] select-none sm:h-[175px]"
+                style={{
+                  WebkitMaskImage:
+                    'linear-gradient(to top, #000 68%, transparent 100%)',
+                  maskImage:
+                    'linear-gradient(to top, #000 68%, transparent 100%)',
+                }}
+                aria-hidden="true"
               >
-                {/* Distant misty Western Ghats mountains */}
-                <path
-                  d="M0,155 L0,78 C70,32 145,26 225,68 C295,104 375,38 465,62 C535,80 580,58 620,76 L620,155 Z"
-                  fill="#DCE5C7"
-                  fillOpacity="0.65"
+                <img
+                  src="/assets/testimonials/testimonials-farmland-panorama.webp"
+                  alt=""
+                  className="h-full w-full object-cover object-bottom opacity-90"
+                  loading="lazy"
+                  decoding="async"
                 />
-                {/* Rolling mid agricultural hills */}
-                <path
-                  d="M0,155 L0,96 C85,62 175,112 275,78 C365,48 455,96 545,84 C585,78 605,90 620,98 L620,155 Z"
-                  fill="#B4C592"
-                  fillOpacity="0.65"
-                />
-                {/* Traditional terracotta-roof farmhouse silhouette */}
-                <g transform="translate(362, 74)">
-                  <rect x="8" y="18" width="44" height="24" rx="1.5" fill="#E8E3D2" stroke="#8C836E" strokeWidth="1" />
-                  <polygon points="2,20 30,2 58,20" fill="#A65E38" />
-                  <rect x="24" y="28" width="11" height="14" fill="#6E5239" />
-                  <rect x="13" y="26" width="7" height="7" fill="#6E5239" fillOpacity="0.6" />
-                  <rect x="39" y="26" width="7" height="7" fill="#6E5239" fillOpacity="0.6" />
-                </g>
-                {/* Coconut palms & grove */}
-                <g fill="#5B8049" fillOpacity="0.72">
-                  <path d="M98,118 Q104,88 112,68" stroke="#5E6E46" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-                  <ellipse cx="96" cy="68" rx="18" ry="5" transform="rotate(-24 96 68)" />
-                  <ellipse cx="128" cy="68" rx="18" ry="5" transform="rotate(22 128 68)" />
-                  <ellipse cx="112" cy="60" rx="15" ry="4.5" transform="rotate(-65 112 60)" />
-                  <circle cx="152" cy="96" r="14" />
-                  <circle cx="174" cy="92" r="17" />
-                  <circle cx="445" cy="98" r="15" />
-                  <circle cx="468" cy="102" r="12" />
-                </g>
-                {/* Foreground green field slopes */}
-                <path
-                  d="M0,155 L0,116 C120,88 230,132 365,112 C480,96 555,118 620,126 L620,155 Z"
-                  fill="#6E955C"
-                  fillOpacity="0.58"
-                />
-                <path
-                  d="M0,155 L0,132 C150,112 310,144 480,128 C550,122 590,132 620,138 L620,155 Z"
-                  fill="#103D28"
-                  fillOpacity="0.22"
-                />
-              </svg>
+              </div>
             </div>
           </div>
 

@@ -1,9 +1,9 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowLeft, ArrowRight, Clock, Heart, MapPin, ShieldCheck, Sprout, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, Compass, Heart, MapPin, ShieldCheck, Sprout, Users } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ScrollReveal } from '../../components/animations/ScrollReveal';
 import { BotanicalFoliage } from '../../components/common/BotanicalFoliage';
 import { Breadcrumbs } from '../../components/common/Breadcrumbs';
@@ -61,17 +61,23 @@ function FarmVisitHorizontalCard({ experience }: { experience: Experience }) {
   const compactDuration = experience.duration.split('(')[0].trim();
 
   return (
-    <article className="grid h-auto grid-cols-1 overflow-hidden rounded-[16px] border border-[#E5E0D2] bg-[#FCFBF6] shadow-[0_10px_28px_-14px_rgba(24,44,28,0.12)] sm:grid-cols-[40%_60%] md:h-full lg:min-h-[320px]">
-      {/* Left 40% Full-Height Photograph */}
+    <article className="card-surface group relative grid h-auto grid-cols-1 overflow-hidden rounded-[24px] border border-[#75943F]/25 bg-[#FCFBF6] shadow-[0_14px_34px_-14px_rgba(46,111,64,0.2)] sm:grid-cols-[40%_60%] md:h-full lg:min-h-[320px]">
+      {/* Left 40% Organic Curved Photograph */}
       <Link
         to={detailPath}
-        className="block h-[240px] w-full overflow-hidden sm:h-full"
+        className="relative block h-[240px] w-full overflow-hidden sm:h-full sm:rounded-r-[56px] sm:border-r-4 sm:border-[#8DB654]/60"
         aria-label={experience.title}
       >
         <img
           src={cardImg}
           alt={experience.title}
-          className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+        />
+        <img
+          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-2 -right-2 w-12 opacity-80"
         />
       </Link>
 
@@ -101,8 +107,8 @@ function FarmVisitHorizontalCard({ experience }: { experience: Experience }) {
           </div>
 
           {/* 3. Verification Status */}
-          <div className="mb-2.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#2C623B]">
-            <ShieldCheck size={14} className="shrink-0" aria-hidden="true" />
+          <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#2E6F40] px-3 py-1 text-[11px] font-semibold text-white shadow-xs">
+            <ShieldCheck size={13} className="shrink-0" aria-hidden="true" />
             <span>{experience.verificationLevel}</span>
           </div>
 
@@ -154,7 +160,7 @@ function FarmVisitHorizontalCard({ experience }: { experience: Experience }) {
 
             <Link
               to={detailPath}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold text-[#103D28] transition-colors hover:text-[#2F6B3B]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#2E6F40] px-4 py-1.5 text-[12.5px] font-semibold text-[#103D28] transition hover:bg-[#2E6F40] hover:text-white"
             >
               View Details
               <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
@@ -341,6 +347,27 @@ export function FarmVisitsPage() {
     { scope: heroRef, dependencies: [reducedMotion] }
   );
 
+  const { key: locationKey } = useLocation();
+
+  const resetDeckToFirstCard = useCallback(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    ScrollTrigger.clearScrollMemory();
+    activeIdxRef.current = 0;
+    if (scrollTriggerRef.current) {
+      scrollTriggerRef.current.animation?.progress(0);
+    }
+    applyDeckTransforms(0);
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      ScrollTrigger.refresh();
+      if (scrollTriggerRef.current) {
+        scrollTriggerRef.current.animation?.progress(0);
+      }
+      setActiveIndex(0);
+      applyDeckTransforms(0);
+    });
+  }, [applyDeckTransforms]);
+
   // Ensure fresh navigation/refresh always starts at Hero before ScrollTrigger initializes
   useLayoutEffect(() => {
     const prevRestoration =
@@ -349,16 +376,17 @@ export function FarmVisitsPage() {
       window.history.scrollRestoration = 'manual';
     }
     if (!window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      ScrollTrigger.clearScrollMemory();
+      resetDeckToFirstCard();
     }
+    window.addEventListener('kuku:farm-visits-reset', resetDeckToFirstCard);
     return () => {
+      window.removeEventListener('kuku:farm-visits-reset', resetDeckToFirstCard);
       ScrollTrigger.clearScrollMemory();
       if (prevRestoration && 'scrollRestoration' in window.history) {
         window.history.scrollRestoration = prevRestoration;
       }
     };
-  }, []);
+  }, [locationKey, resetDeckToFirstCard]);
 
   // Responsive Pinned Master GSAP ScrollTrigger Timeline via gsap.matchMedia()
   useGSAP(
@@ -387,6 +415,7 @@ export function FarmVisitsPage() {
             pin: pinTarget,
             pinSpacing: true,
             anticipatePin: 1,
+            fastScrollEnd: true,
             start: 'top top',
             end: () => `+=${Math.round(window.innerHeight * scrollMultiplier)}`,
             scrub: scrubAmount,
@@ -884,11 +913,38 @@ export function FarmVisitsPage() {
       {/* 3. Available Farm Visits */}
       <section
         id="available-farm-visits"
-        className="section--cream pt-6 pb-10 md:py-14"
+        className="section--cream relative overflow-hidden pt-6 pb-10 md:py-14"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        {/* Soft layered green landscape waves behind cards */}
+        <svg
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[160px] w-full opacity-55"
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,72 C320,16 680,118 1060,54 C1240,24 1360,48 1440,68 L1440,160 L0,160 Z"
+            fill="#DCE8CE"
+          />
+          <path
+            d="M0,104 C380,64 740,136 1120,88 C1290,68 1380,82 1440,98 L1440,160 L0,160 Z"
+            fill="#E8F1DA"
+          />
+        </svg>
+
+        {/* Top corner hanging vines */}
+        <img
+          src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-2 -right-4 z-[2] hidden w-36 opacity-80 sm:block"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <div className="relative z-[3] mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <ScrollReveal>
-            <div className="mb-6 md:mb-7">
+            <div className="relative mb-6 md:mb-7">
               <div className="mb-2 inline-flex items-center gap-3">
                 <span className="text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#183828]">
                   Available Farm Visits
@@ -898,16 +954,24 @@ export function FarmVisitsPage() {
                   className="inline-block h-[1.5px] w-10 rounded-full bg-[#C9A652]"
                 />
               </div>
-              <h2
-                className="font-serif font-medium text-[#0E3323]"
-                style={{
-                  fontSize: 'clamp(2.1rem, 3vw, 2.75rem)',
-                  lineHeight: 1.1,
-                  margin: 0,
-                }}
-              >
-                Open for family &amp; small-group enquiries
-              </h2>
+              <div className="relative inline-block">
+                <h2
+                  className="font-serif font-medium text-[#0E3323]"
+                  style={{
+                    fontSize: 'clamp(2.1rem, 3vw, 2.75rem)',
+                    lineHeight: 1.1,
+                    margin: 0,
+                  }}
+                >
+                  Open for family &amp; small-group enquiries
+                </h2>
+                <img
+                  src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-14 -bottom-1 hidden w-12 opacity-80 sm:block"
+                />
+              </div>
             </div>
           </ScrollReveal>
 
@@ -996,13 +1060,35 @@ export function FarmVisitsPage() {
         `}</style>
         <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-2 lg:gap-8">
-            {/* Left Authentic Family Lifestyle Photo */}
-            <div className="overflow-hidden rounded-[20px] shadow-[0_12px_32px_-16px_rgba(24,44,28,0.16)]">
+            {/* Left Authentic Family Lifestyle Photo + Highlights */}
+            <div className="flex flex-col overflow-hidden rounded-[20px] border border-[#E5E0D2] bg-[#FCFBF6] shadow-[0_12px_32px_-16px_rgba(24,44,28,0.16)]">
               <img
                 src="/images/farm-visit-family-experience.webp"
                 alt="Elderly South Indian farmer explaining organic vegetable crops to a visiting family in sunlit farmland"
                 className="h-[290px] w-full object-cover object-center sm:h-[360px] lg:h-full lg:max-h-[540px]"
               />
+              <div className="relative flex flex-1 flex-col justify-center px-6 py-4">
+                <h3 className="font-serif text-[21px] font-medium leading-tight text-[#0E3323]">
+                  Experience Farm Life Together
+                </h3>
+                <p className="mt-1 text-[13px] leading-snug text-[#4C594F]">
+                  Reconnect with nature, discover sustainable farming and create meaningful memories with your family.
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-semibold text-[#183F2D]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Sprout size={14} className="text-[#477A45]" aria-hidden="true" />
+                    Hands-on Farming
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Users size={14} className="text-[#477A45]" aria-hidden="true" />
+                    Family-Friendly
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Compass size={14} className="text-[#477A45]" aria-hidden="true" />
+                    Guided Farm Visits
+                  </span>
+                </div>
+              </div>
             </div>
 
             {/* Right Compact Enquiry Form Card */}
