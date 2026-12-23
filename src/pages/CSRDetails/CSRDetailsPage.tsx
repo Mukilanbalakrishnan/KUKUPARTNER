@@ -49,7 +49,57 @@ export function CSRDetailsPage() {
   const objectiveIcons = [Droplets, Sprout, Trees, Users, Leaf];
 
   return (
-    <div style={{ paddingTop: '5.25rem' }}>
+    <div className="exp-details-page" style={{ paddingTop: '5.25rem' }}>
+      {/* Side-margin animated botanical decorations */}
+      <img
+        src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--tl"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--tr"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--ml"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--mr"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--bl"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--br"
+        loading="lazy"
+        decoding="async"
+      />
+
       {/* Mobile-only Nature-Inspired CSR Details (< 768px) */}
       <div className="relative overflow-x-clip px-4 pt-2 pb-12 md:hidden">
         {/* Subtle top-right botanical leaf */}

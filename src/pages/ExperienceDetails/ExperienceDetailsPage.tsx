@@ -1,4 +1,4 @@
-import { Calendar, Check, Clock, MapPin, ShieldCheck, Users, XCircle } from 'lucide-react';
+import { Calendar, Check, Clock, Leaf, MapPin, ShieldCheck, Sprout, Users, Utensils, XCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Badge } from '../../components/common/Badge';
@@ -47,8 +47,58 @@ export function ExperienceDetailsPage() {
   }
 
   return (
-    <div style={{ paddingTop: '5.25rem' }}>
-      <section className="container" style={{ paddingBottom: '1.75rem' }}>
+    <div className="exp-details-page" style={{ paddingTop: '5.25rem' }}>
+      {/* Side-margin animated botanical decorations */}
+      <img
+        src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--tl"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Realistic%20Cascading%20Green%20Vine%20Garland-1.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--tr"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--ml"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--mr"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Monstera%20and%20Palm%20Leaf%20Arrangement-2.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--bl"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/leaf/Tropical%20Monstera%20and%20Palm%20Foliage%20Cluster-5.webp"
+        alt=""
+        aria-hidden="true"
+        className="exp-margin-leaf exp-margin-leaf--br"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <section className="container" style={{ paddingBottom: '1.75rem', position: 'relative', zIndex: 1 }}>
         <Breadcrumbs
           items={[
             { label: 'Home', to: '/' },
@@ -143,35 +193,48 @@ export function ExperienceDetailsPage() {
 
             {/* Itinerary */}
             <div>
-              <h2 className="heading-md" style={{ marginBottom: '1rem' }}>
+              <h2 className="heading-md" style={{ marginBottom: '1.15rem' }}>
                 Flow of the Experience
               </h2>
-              <div style={{ display: 'grid', gap: '1rem' }}>
-                {experience.itinerary.map((step) => (
-                  <div
-                    key={step.time + step.activity}
-                    className="card-surface itinerary-row"
-                    style={{ padding: '1.15rem 1.35rem' }}
-                  >
-                    <span className="tabular-nums" style={{ fontWeight: 700, color: 'var(--color-leaf)', fontSize: '0.9rem' }}>
-                      {step.time}
-                    </span>
-                    <div>
-                      <h3 style={{ margin: '0 0 0.25rem', fontSize: '1rem', fontWeight: 700 }}>
-                        {step.activity}
-                      </h3>
-                      <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--color-muted)' }}>
-                        {step.detail}
-                      </p>
+              <div className="exp-timeline">
+                {experience.itinerary.map((step, idx) => {
+                  const stepImg =
+                    experience.gallery?.[idx % (experience.gallery?.length || 1)];
+                  const StepIcon = [Clock, Leaf, Sprout, Utensils][idx % 4];
+                  return (
+                    <div key={step.time + step.activity} className="exp-timeline-item">
+                      <div className="exp-timeline-rail" aria-hidden="true">
+                        <span className="exp-timeline-node">
+                          <StepIcon size={15} strokeWidth={2.2} />
+                        </span>
+                      </div>
+                      <div className="exp-timeline-card">
+                        <div className="exp-timeline-body">
+                          <span className="exp-timeline-time tabular-nums">{step.time}</span>
+                          <div>
+                            <h3 className="exp-timeline-title">{step.activity}</h3>
+                            <p className="exp-timeline-desc">{step.detail}</p>
+                          </div>
+                        </div>
+                        {stepImg && (
+                          <div className="exp-timeline-media">
+                            <SafeImage
+                              src={stepImg}
+                              alt={step.activity}
+                              className="exp-timeline-img"
+                            />
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             {/* Inclusions & Exclusions */}
             <div className="grid-2">
-              <div className="card-surface" style={{ padding: '1.5rem' }}>
+              <div className="card-surface exp-inc-card">
                 <h3 className="heading-sm" style={{ marginBottom: '0.85rem' }}>
                   What is Included
                 </h3>
@@ -185,7 +248,7 @@ export function ExperienceDetailsPage() {
                 </ul>
               </div>
 
-              <div className="card-surface" style={{ padding: '1.5rem' }}>
+              <div className="card-surface exp-exc-card">
                 <h3 className="heading-sm" style={{ marginBottom: '0.85rem' }}>
                   Not Included
                 </h3>
@@ -199,28 +262,21 @@ export function ExperienceDetailsPage() {
                 </ul>
               </div>
             </div>
-
-            {/* Policies */}
-            <div className="card-surface" style={{ padding: '1.5rem', backgroundColor: 'var(--color-cream)' }}>
-              <h3 className="heading-sm" style={{ marginBottom: '0.65rem' }}>
-                Suitable Audience &amp; Policies
-              </h3>
-              <p style={{ margin: '0 0 0.65rem', fontSize: '0.9rem', fontWeight: 600 }}>
-                Ideal for: {experience.suitableAudience.join(' · ')}
-              </p>
-              <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'grid', gap: '0.45rem', fontSize: '0.9rem', color: 'var(--color-muted)' }}>
-                {experience.policies.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           {/* Sticky Enquiry Panel */}
           <aside
-            className="card-surface sticky-aside"
+            className="card-surface sticky-aside exp-enquiry-aside"
             style={{ padding: '1.5rem' }}
           >
+            <img
+              src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+              alt=""
+              aria-hidden="true"
+              className="exp-aside-leaf"
+              loading="lazy"
+              decoding="async"
+            />
             <div
               style={{
                 paddingBottom: '1rem',
@@ -231,7 +287,7 @@ export function ExperienceDetailsPage() {
               <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--color-muted)', textTransform: 'uppercase' }}>
                 Indicative Pricing
               </div>
-              <div className="heading-md tabular-nums" style={{ color: 'var(--color-forest)', marginTop: '0.25rem' }}>
+              <div className="heading-md tabular-nums" style={{ color: 'var(--color-forest)', marginTop: '0.25rem', fontSize: 'clamp(1.75rem, 2.4vw, 2.15rem)' }}>
                 {experience.indicativePrice !== null
                   ? `₹${experience.indicativePrice.toLocaleString('en-IN')}`
                   : 'Custom Quotation'}
@@ -256,6 +312,30 @@ export function ExperienceDetailsPage() {
               heading="Request Availability"
             />
           </aside>
+        </div>
+
+        {/* Full-Width Suitable Audience & Policies */}
+        <div className="container" style={{ marginTop: '1.75rem' }}>
+          <div className="card-surface exp-audience-panel">
+            <div className="exp-audience-left">
+              <span className="exp-audience-icon" aria-hidden="true">
+                <Users size={20} strokeWidth={2} />
+              </span>
+              <div>
+                <h3 className="heading-sm" style={{ margin: '0 0 0.35rem' }}>
+                  Suitable Audience &amp; Policies
+                </h3>
+                <span className="exp-audience-badge">
+                  Ideal for: {experience.suitableAudience.join(' · ')}
+                </span>
+              </div>
+            </div>
+            <ul className="exp-audience-policies">
+              {experience.policies.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     </div>

@@ -1,7 +1,7 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { JourneyBackground } from './JourneyBackground';
 import { JourneyCTA } from './JourneyCTA';
@@ -26,6 +26,7 @@ export function FarmExperienceJourney({
   onStartJourney,
 }: FarmExperienceJourneyProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const loopTlRef = useRef<gsap.core.Timeline | null>(null);
   const reducedMotion = useReducedMotion();
 
   useGSAP(
@@ -75,6 +76,120 @@ export function FarmExperienceJourney({
     },
     { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true }
   );
+
+  // 12s synchronized journey loop (paused offscreen)
+  useGSAP(
+    () => {
+      if (reducedMotion || !sectionRef.current) return;
+
+      const cards = gsap.utils.toArray<HTMLElement>('.js-journey-card');
+      const milestones = gsap.utils.toArray<HTMLElement>('.journey-ref-milestone');
+      const roadPaths = sectionRef.current.querySelectorAll<SVGPathElement>('.js-journey-road path');
+      const mainRoad = roadPaths[1];
+
+      if (mainRoad) {
+        const len = mainRoad.getTotalLength();
+        gsap.set(mainRoad, { strokeDasharray: len, strokeDashoffset: len });
+      }
+
+      const tl = gsap.timeline({ repeat: -1 });
+
+      // Progressive road draw (0 - 10s)
+      if (mainRoad) {
+        tl.to(mainRoad, { strokeDashoffset: 0, duration: 10, ease: 'none' }, 0);
+      }
+
+      // Sequentially highlight 4 cards & pulse milestones (2.5s each)
+      cards.forEach((card, idx) => {
+        const start = idx * 2.5;
+        tl.to(
+          card,
+          {
+            y: -6,
+            boxShadow: '0 18px 40px -10px rgba(71, 122, 69, 0.35)',
+            duration: 0.45,
+            ease: 'power2.out',
+            force3D: true,
+          },
+          start
+        ).to(
+          card,
+          {
+            y: 0,
+            boxShadow: '0 10px 24px -10px rgba(0, 0, 0, 0.08)',
+            duration: 0.45,
+            ease: 'power2.inOut',
+            force3D: true,
+          },
+          start + 2.05
+        );
+
+        const node = milestones[idx];
+        if (node) {
+          tl.to(
+            node,
+            {
+              scale: 1.18,
+              boxShadow: '0 0 16px rgba(71, 122, 69, 0.55)',
+              duration: 0.4,
+              yoyo: true,
+              repeat: 3,
+              ease: 'sine.inOut',
+              force3D: true,
+            },
+            start
+          );
+        }
+      });
+
+      // Destination flag & CTA glow upon completion (10 - 12s)
+      tl.to(
+        '.journey-ref-destination',
+        {
+          scale: 1.2,
+          rotation: 8,
+          duration: 0.5,
+          yoyo: true,
+          repeat: 1,
+          ease: 'back.out(1.6)',
+          force3D: true,
+        },
+        10
+      ).to(
+        '.journey-ref-cta',
+        {
+          boxShadow: '0 0 24px rgba(196, 245, 0, 0.45)',
+          scale: 1.03,
+          duration: 0.6,
+          yoyo: true,
+          repeat: 1,
+          ease: 'sine.inOut',
+          force3D: true,
+        },
+        10.2
+      );
+
+      loopTlRef.current = tl;
+    },
+    { scope: sectionRef, dependencies: [reducedMotion] }
+  );
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || reducedMotion || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !document.hidden) {
+          loopTlRef.current?.resume();
+        } else {
+          loopTlRef.current?.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
 
   return (
     <section

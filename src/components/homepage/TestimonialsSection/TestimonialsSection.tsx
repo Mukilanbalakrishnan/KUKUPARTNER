@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef, useState } from 'react';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
+import { useFoliageSway } from '../../../hooks/useFoliageSway';
 import { TestimonialsBackground } from './TestimonialsBackground';
 import { TestimonialsCarousel } from './TestimonialsCarousel';
 import { TestimonialsHeader } from './TestimonialsHeader';
@@ -23,6 +24,7 @@ export function TestimonialsSection({
 }: TestimonialsSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+  useFoliageSway(sectionRef);
 
   const initialIndex = (() => {
     const featuredIdx = testimonials.findIndex((t) => t.featured);

@@ -25,7 +25,7 @@ function OutwardLeafSprig({ mirrored = false }: { mirrored?: boolean }) {
 }
 
 export function GalleryCTA({
-  ctaHref = '/experiences',
+  ctaHref = '/gallery',
   onViewFullGallery,
 }: GalleryCTAProps) {
   return (

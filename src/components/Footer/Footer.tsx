@@ -11,7 +11,8 @@ import { FooterTopWave } from './FooterTopWave';
 const QUICK_LINKS: FooterNavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
-  { label: 'Our Products', href: '/experiences' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Our Services', href: '/experiences' },
   { label: 'Services', href: '/farm-visits' },
   { label: 'Contact Us', href: '/contact' },
 ];

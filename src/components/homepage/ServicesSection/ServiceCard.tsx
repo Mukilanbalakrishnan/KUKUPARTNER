@@ -68,11 +68,12 @@ export function ServiceCard({
   const clipPathD = ORGANIC_SHAPE_PATHS[variantIndex];
 
   return (
-    <article
-      className={`services-ref-card js-services-card ${
-        service.featured ? 'services-ref-card--featured' : ''
-      } ${isMobileActive ? 'is-mobile-active' : ''}`}
-    >
+    <div className="js-services-card" style={{ height: '100%' }}>
+      <article
+        className={`services-ref-card ${
+          service.featured ? 'services-ref-card--featured' : ''
+        } ${isMobileActive ? 'is-mobile-active' : ''}`}
+      >
       <svg width="0" height="0" className="services-ref-clip-defs" aria-hidden="true">
         <defs>
           <clipPath id={clipId} clipPathUnits="objectBoundingBox">
@@ -146,6 +147,7 @@ export function ServiceCard({
           )}
         </div>
       </div>
-    </article>
+      </article>
+    </div>
   );
 }

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useCallback, useRef, useState } from 'react';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
+import { useFoliageSway } from '../../../hooks/useFoliageSway';
 import { DecorativeFilmstrip } from './DecorativeFilmstrip';
 import { VideoCoverflow } from './VideoCoverflow';
 import { VideosBackground } from './VideosBackground';
@@ -26,6 +27,7 @@ export function VideosSection({
 }: VideosSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+  useFoliageSway(sectionRef);
 
   const initialIndex = (() => {
     const featuredIdx = videos.findIndex((v) => v.featured);

@@ -376,9 +376,16 @@
 /* Mobile (< 768px) */
 @media (max-width: 767px) {
   .partner-network-section {
-    padding: 28px 20px 12px;
+    padding: 10px 20px 0;
     border-radius: 20px 20px 0 0;
     margin-bottom: 0;
+    overflow: visible;
+    z-index: 4;
+    background: linear-gradient(180deg, #FAF8F1 78%, #F2F7E9 100%);
+  }
+
+  .partner-ambient-layer {
+    display: none !important;
   }
 
   .partner-heading {
@@ -425,5 +432,75 @@
   .partner-secondary-button,
   .partner-btn-arrow {
     transition: none;
+  }
+}
+
+/* Mobile-only (<=767px) animated farm landscape transition */
+.partner-mobile-landscape {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .partner-mobile-landscape {
+    display: block;
+    position: relative;
+    width: calc(100% + 40px);
+    margin: -10px -20px -48px;
+    height: 132px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .partner-mobile-landscape-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .partner-mobile-tractor {
+    animation: partnerMobileTractor 11s ease-in-out infinite alternate;
+  }
+
+  .partner-mobile-sprout {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: partnerMobileLeaf 4.2s ease-in-out infinite alternate;
+  }
+
+  .partner-mobile-float-leaf {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: partnerMobileLeaf 3.6s ease-in-out infinite alternate;
+  }
+
+  .partner-mobile-float-leaf--2 {
+    animation-delay: -1.4s;
+  }
+}
+
+@keyframes partnerMobileTractor {
+  0% {
+    transform: translateX(-18px);
+  }
+  100% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes partnerMobileLeaf {
+  0% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  100% {
+    transform: rotate(4deg) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-mobile-tractor,
+  .partner-mobile-sprout,
+  .partner-mobile-float-leaf {
+    animation: none !important;
   }
 }

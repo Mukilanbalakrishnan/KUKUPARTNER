@@ -24,6 +24,56 @@ const PANORAMA_HEIGHT = 70.69; // max height span
 export function FarmImagePanels() {
   return (
     <div className="about-ref-panel-stage" aria-label="Agricultural landscape panels">
+      {/* Mobile-only (<=767px) organic leaf-shaped collage */}
+      <div className="about-mobile-leaf-collage">
+        <img
+          src="/leaf/Watercolor%20Green%20Leaf%20Branch-3.webp"
+          alt=""
+          aria-hidden="true"
+          className="about-mobile-collage-sprig about-mobile-collage-sprig--top"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src="/leaf/Watercolor%20Leafy%20Branch%20with%20Buds-4.webp"
+          alt=""
+          aria-hidden="true"
+          className="about-mobile-collage-sprig about-mobile-collage-sprig--bottom"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <div className="about-mobile-leaf-main">
+          <img
+            src={IMAGES.partnerFarmer}
+            alt="South Indian farmer amidst lush green countryside"
+            className="about-mobile-leaf-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div className="about-mobile-leaf-sub about-mobile-leaf-sub--crops">
+          <img
+            src="/photos/image3.webp"
+            alt="Healthy green agricultural crops"
+            className="about-mobile-leaf-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div className="about-mobile-leaf-sub about-mobile-leaf-sub--farm">
+          <img
+            src="/assets/farm-map/farm-main-tiruppur.webp"
+            alt="Scenic sunrise farmland"
+            className="about-mobile-leaf-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
       {PANELS.map((panel) => {
         const imgWidthPct = (PANORAMA_WIDTH / panel.width) * 100;
         const imgHeightPct = (PANORAMA_HEIGHT / panel.height) * 100;
